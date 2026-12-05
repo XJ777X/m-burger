@@ -1,0 +1,4278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M-Burger | Centre Point Medan · Food &amp; Drinks Menu</title>
+    <meta name="description" content="M-Burger Centre Point Medan — Komp. Ruko Centre Point Blok G No. III/IV, Jl. Timor. Open daily 11:00–21:30 WIB. Burgers, Sides, Badak &amp; Ice Lemon Tea, and Ice Cream.">
+    <meta property="og:title" content="M-Burger | Centre Point Medan · Food &amp; Drinks Menu">
+    <meta property="og:description" content="M-Burger Centre Point Medan — Classic Burger, Double Smash, French Burger, Wild Fries, Badak &amp; Ice Lemon Tea, and Ice Cream.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Galada&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --header-h: 68px;
+            --bg-color: #050506;
+            --text-color: #ffffff;
+            --accent-color: #facc15;
+            --gold-accent: #facc15;
+            --muted-color: rgba(255, 255, 255, 0.84);
+            --subtle-color: rgba(255, 255, 255, 0.62);
+            --surface-dark: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(16, 10, 6, 0.48) 46%, rgba(8, 6, 5, 0.62) 100%);
+            --surface-dark-hover: linear-gradient(155deg, rgba(255, 255, 255, 0.2) 0%, rgba(20, 12, 6, 0.56) 46%, rgba(10, 7, 5, 0.72) 100%);
+            --glass-shadow: 0 20px 48px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(250, 204, 21, 0.12);
+            --glass-shadow-hover: 0 26px 56px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(250, 204, 21, 0.22);
+            --hairline: rgba(255, 255, 255, 0.22);
+            --hairline-strong: rgba(250, 204, 21, 0.52);
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Galada', cursive;
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --bg-inner: #ffae00;
+            --bg-mid: #ff5e00;
+            --bg-outer: #0d0704;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            background-color: var(--bg-outer);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--gold-accent);
+            outline-offset: 3px;
+        }
+
+        /* Flowing Warm Wave Backdrop + Hint of Black Edge Vignette */
+        .page-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-color: #120903;
+            background-image: url('/assets/aistudio/1796467650595_057b6a56.png');
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .page-backdrop::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 88% 82% at 50% 50%, rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, 0.36) 76%, rgba(0, 0, 0, 0.78) 100%),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.44) 0%, rgba(0, 0, 0, 0.14) 24%, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.14) 76%, rgba(0, 0, 0, 0.44) 100%);
+        }
+
+        .page-backdrop::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+        }
+
+        /* Full-Width Black Top Bar Rectangle Box */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: var(--header-h);
+            padding: 0 clamp(1.25rem, 3.6vw, 3.6rem);
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 2rem;
+            background: #050506;
+            border-bottom: 1px solid rgba(250, 204, 21, 0.22);
+            border-radius: 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+            z-index: 220;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(5, 5, 6, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom-color: rgba(250, 204, 21, 0.32);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.74);
+        }
+
+        .logo {
+            justify-self: start;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            flex-shrink: 0;
+        }
+
+        .brand-logo-img {
+            height: clamp(34px, 3vw, 44px);
+            width: auto;
+            display: block;
+            object-fit: contain;
+            image-rendering: high-quality;
+            filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.5));
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .logo:hover .brand-logo-img {
+            transform: scale(1.03);
+        }
+
+        .nav {
+            justify-self: center;
+            display: flex;
+            align-items: center;
+            gap: clamp(1.4rem, 2.2vw, 2.4rem);
+        }
+
+        .nav-item {
+            position: relative;
+            font-family: var(--font-display);
+            color: rgba(255, 255, 255, 0.72);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.015em;
+            padding: 0.45rem 0;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-item::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background: var(--gold-accent);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: #ffffff;
+        }
+
+        .nav-item:hover::after,
+        .nav-item.active::after {
+            transform: scaleX(1);
+        }
+
+        .header-actions {
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .contact-btn {
+            background: var(--gold-accent);
+            color: #050506;
+            border: 1px solid var(--gold-accent);
+            padding: 0.52rem 1.25rem;
+            border-radius: 6px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .contact-btn:hover {
+            background: #fde047;
+            border-color: #fde047;
+            transform: translateY(-1px);
+        }
+
+        /* ==================== SECTION 1: FULL-VIEWPORT CINEMATIC HERO ==================== */
+        .hero {
+            height: 100vh;
+            height: 100dvh;
+            min-height: 690px;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            padding: calc(var(--header-h) + clamp(1.1rem, 2.6vh, 2.2rem)) clamp(1.25rem, 3.6vw, 3.6rem) clamp(1.15rem, 2.2vh, 1.85rem);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #bubbles-container {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .bubble-img {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform, opacity;
+            image-rendering: high-quality;
+        }
+
+        @keyframes floatUpImg {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            12% { opacity: var(--bubble-opacity, 0.42); }
+            88% { opacity: var(--bubble-opacity, 0.42); }
+            100% {
+                transform: translate3d(var(--bubble-drift, 30px), -108vh, 0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Editorial Display Typography */
+        .hero-kicker {
+            font-family: var(--font-display);
+            font-size: clamp(0.68rem, 0.74vw, 0.82rem);
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #fffbeb;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+            margin-bottom: 0.15rem;
+        }
+
+        .main-title,
+        .side-title {
+            font-family: var(--font-heading);
+            line-height: 0.88;
+            font-weight: 400;
+            text-transform: none;
+            white-space: nowrap;
+            color: #ffffff;
+            letter-spacing: 0.005em;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.82), 0 14px 44px rgba(0, 0, 0, 0.68);
+            text-wrap: balance;
+        }
+
+        .main-title {
+            font-size: clamp(2.85rem, 5.7vw, 8.2rem);
+        }
+
+        .side-title {
+            font-size: clamp(2.1rem, 4vw, 5.8rem);
+            align-self: flex-end;
+            text-align: right;
+        }
+
+        .outline {
+            color: var(--text-color);
+        }
+
+        /* Background floating drifters cleared safely below black header */
+        .leaves-container {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            will-change: transform;
+            opacity: 0;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .leaves-container.ready { opacity: 1; }
+
+        .leaf {
+            position: absolute;
+            width: clamp(54px, 4.3vw, 92px);
+            height: clamp(54px, 4.3vw, 92px);
+            object-fit: contain;
+            pointer-events: none;
+            will-change: transform;
+            image-rendering: high-quality;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+        }
+
+        .l1 { top: 16%; left: 17%; }
+        .l2 { top: 36%; left: 79%; width: clamp(82px, 6.8vw, 145px); height: clamp(82px, 6.8vw, 145px); opacity: 0.42; }
+        .l3 { top: 70%; left: 74%; width: clamp(60px, 4.6vw, 96px); height: clamp(60px, 4.6vw, 96px); }
+        .l4 { top: 78%; left: 22%; width: clamp(78px, 6vw, 130px); height: clamp(78px, 6vw, 130px); opacity: 0.34; }
+
+        /* Left Column: Clean Hierarchy, Zero Overlap */
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            height: 100%;
+            padding: clamp(0.25rem, 1vh, 1rem) 0;
+            gap: clamp(0.5rem, 1.05vh, 0.9rem);
+            z-index: 150;
+            position: relative;
+            max-width: min(27vw, 410px);
+        }
+
+        .description {
+            color: var(--muted-color);
+            font-size: clamp(0.84rem, 0.92vw, 1.05rem);
+            line-height: 1.6;
+            letter-spacing: 0.01em;
+            max-width: min(24vw, 375px);
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+        }
+
+        .cta-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--surface-dark);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 0.58rem 0.65rem 0.58rem 1.15rem;
+            border-radius: 10px;
+            font-family: var(--font-display);
+            font-size: clamp(0.76rem, 0.82vw, 0.92rem);
+            font-weight: 700;
+            letter-spacing: 0.015em;
+            cursor: pointer;
+            text-decoration: none;
+            width: fit-content;
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .primary-btn:hover {
+            background: var(--surface-dark-hover);
+            border-color: var(--gold-accent);
+            transform: translateY(-2px);
+        }
+
+        .plus-icon {
+            background: var(--gold-accent);
+            color: #09090b;
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .award-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+            text-decoration: none;
+            color: inherit;
+            width: fit-content;
+            transition: opacity 0.2s ease;
+        }
+
+        .award-badge:hover {
+            opacity: 0.9;
+        }
+
+        .award-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--surface-dark);
+            border: 1px solid var(--hairline);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-accent);
+            flex-shrink: 0;
+        }
+
+        .award-icon svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .award-text { display: flex; flex-direction: column; gap: 0.14rem; }
+        .award-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #fffbeb;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
+            font-variant-numeric: tabular-nums;
+        }
+        .award-subtitle {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #ffffff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Cinematic Studio Centerpiece + Diner Serving Tray */
+        .hero-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+            perspective: 1400px;
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+            background: radial-gradient(circle at 50% 56%, rgba(0, 0, 0, 0.22) 0%, transparent 56%);
+        }
+
+        .hero-center.ready {
+            animation: fadeIn 1s ease-out 0.08s forwards, float 6.5s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        @keyframes float {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -14px, 0); }
+        }
+
+        .product-stage {
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            width: min(34vw, 46vh);
+            height: min(34vw, 46vh);
+            transform: translate(-50%, -50%) perspective(1400px);
+            transform-style: preserve-3d;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .product-tray-3d {
+            position: absolute;
+            left: 50%;
+            top: 76%;
+            width: 118%;
+            height: auto;
+            object-fit: contain;
+            transform: translate(-50%, -50%) translateZ(-26px);
+            pointer-events: none;
+            image-rendering: high-quality;
+            filter: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.62));
+            z-index: 1;
+        }
+
+        .product-contact-shadow {
+            position: absolute;
+            left: 50%;
+            top: 72%;
+            width: 68%;
+            height: 16%;
+            transform: translate(-50%, -50%) translateZ(-4px);
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.28) 54%, transparent 78%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .main-product-3d {
+            width: 84%;
+            height: 84%;
+            object-fit: contain;
+            z-index: 5;
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateZ(26px) rotateZ(-4deg);
+            transform-style: preserve-3d;
+            pointer-events: none;
+            image-rendering: high-quality;
+            filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.38));
+            will-change: transform, filter;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: clamp(0.75rem, 1.5vh, 1.25rem);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 145;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.42rem 1rem;
+            border-radius: 8px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(12, 11, 9, 0.36) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            color: rgba(255, 255, 255, 0.92);
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            white-space: nowrap;
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .scroll-cue:hover {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(16, 14, 10, 0.44) 100%);
+            border-color: var(--gold-accent);
+            transform: translateX(-50%) translateY(-2px);
+        }
+
+        /* Floating Ingredients Layers */
+        .berries-container {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+            will-change: transform;
+            opacity: 0;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .berries-container-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            will-change: transform;
+            opacity: 0;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .berries-container.ready,
+        .berries-container-bg.ready {
+            opacity: 1;
+        }
+
+        .berry {
+            position: absolute;
+            width: clamp(68px, 5.6vw, 118px);
+            height: clamp(68px, 5.6vw, 118px);
+            object-fit: contain;
+            will-change: transform, opacity;
+            pointer-events: none;
+            image-rendering: high-quality;
+            filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.4));
+        }
+
+        /* Framed cleanly below the top black bar and orbiting the lower-center showcase */
+        .b1 { top: 26%; left: 31%; width: clamp(84px, 7.2vw, 148px); height: clamp(84px, 7.2vw, 148px); }
+        .b2 { top: 70%; left: 34%; width: clamp(58px, 4.4vw, 88px); height: clamp(58px, 4.4vw, 88px); }
+        .b3 { top: 38%; left: 61%; width: clamp(88px, 7.6vw, 155px); height: clamp(88px, 7.6vw, 155px); }
+        .b4 { top: 21%; left: 49%; width: clamp(66px, 5.3vw, 108px); height: clamp(66px, 5.3vw, 108px); }
+        .b5 { top: 77%; left: 28%; width: clamp(62px, 5vw, 102px); height: clamp(62px, 5vw, 102px); }
+        .b6 { top: 64%; left: 63%; width: clamp(78px, 6.4vw, 132px); height: clamp(78px, 6.4vw, 132px); }
+        .b7 { top: 24%; left: 40%; width: clamp(46px, 3.4vw, 70px); height: clamp(46px, 3.4vw, 70px); opacity: 0.78; }
+        .b8 { top: 56%; left: 56%; width: clamp(42px, 3.1vw, 64px); height: clamp(42px, 3.1vw, 64px); opacity: 0.68; }
+        .b9 { top: 82%; left: 48%; width: clamp(46px, 3.4vw, 70px); height: clamp(46px, 3.4vw, 70px); opacity: 0.78; }
+
+        /* Right Column: Balanced Top-Right Editorial Title */
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-end;
+            text-align: right;
+            height: 100%;
+            padding: clamp(0.25rem, 1vh, 1rem) 0;
+            z-index: 150;
+            position: relative;
+            max-width: min(26vw, 400px);
+            pointer-events: none;
+        }
+
+        /* Symmetrical Left (Previous) & Right (Next) Showcase Boxes */
+        .showcase-side-dock {
+            position: absolute;
+            bottom: clamp(3.6rem, 7.2vh, 5rem);
+            padding-top: clamp(2rem, 3.4vh, 3.1rem);
+            z-index: 155;
+            pointer-events: none;
+        }
+
+        .showcase-side-dock--left {
+            left: 0;
+        }
+
+        .showcase-side-dock--right {
+            right: 0;
+        }
+
+        .card {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.15) 0%, rgba(16, 10, 6, 0.46) 46%, rgba(8, 6, 5, 0.62) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(250, 204, 21, 0.14);
+            padding: clamp(0.7rem, 0.9vw, 1.05rem);
+            padding-top: clamp(2.85rem, 4.1vh, 3.85rem);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.42rem;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            width: clamp(144px, 10.8vw, 186px);
+            position: relative;
+            backdrop-filter: blur(24px) saturate(145%);
+            -webkit-backdrop-filter: blur(24px) saturate(145%);
+            text-align: center;
+            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+            pointer-events: auto;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(22, 14, 7, 0.54) 48%, rgba(10, 7, 5, 0.7) 100%);
+            border-color: rgba(250, 204, 21, 0.72);
+            box-shadow: 0 26px 54px rgba(0, 0, 0, 0.58), inset 0 1px 1px rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(250, 204, 21, 0.24);
+        }
+
+        .card img {
+            width: clamp(82px, 6.2vw, 118px);
+            height: clamp(82px, 6.2vw, 118px);
+            object-fit: contain;
+            margin-top: clamp(-5.1rem, -6vh, -3.4rem);
+            filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.54)) brightness(0.95);
+            transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease, opacity 0.4s ease;
+            display: block;
+            will-change: transform;
+            pointer-events: none;
+            -webkit-user-drag: none;
+            image-rendering: high-quality;
+            opacity: 0;
+        }
+
+        .card img.ready { opacity: 1; }
+
+        .card:hover img {
+            transform: translateY(-7px) rotate(-4deg) scale(1.07);
+            filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.65)) brightness(1.05) contrast(1.04);
+        }
+
+        .showcase-role {
+            font-family: var(--font-display);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+        }
+
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.18rem;
+            font-size: clamp(0.76rem, 0.84vw, 0.94rem);
+            width: 100%;
+            line-height: 1.25;
+        }
+
+        .card-info span:first-child {
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+        .card-info span:last-child {
+            color: var(--subtle-color);
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+
+        /* ==================== BELOW-THE-FOLD SECTIONS ==================== */
+        .page-sections {
+            position: relative;
+            z-index: 160;
+            padding: 0 clamp(1.25rem, 3.6vw, 3.6rem);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(4.5rem, 8vh, 7.5rem);
+            padding-top: clamp(3rem, 5.5vh, 5rem);
+            padding-bottom: clamp(3.5rem, 6vh, 5.5rem);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.42) 14%, rgba(0, 0, 0, 0.5) 100%);
+        }
+
+        .section-wrap {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            scroll-margin-top: calc(var(--header-h) + 2rem);
+        }
+
+        .section-wrap + .section-wrap {
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            padding-top: clamp(3.2rem, 5.5vh, 4.8rem);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: clamp(1.75rem, 3.5vh, 2.75rem);
+            flex-wrap: wrap;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #fffbeb;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.6rem, 4.4vw, 5.2rem);
+            font-weight: 400;
+            line-height: 0.94;
+            color: #ffffff;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.78);
+            text-wrap: balance;
+        }
+
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+            font-size: clamp(0.94rem, 1vw, 1.12rem);
+            line-height: 1.65;
+            max-width: 540px;
+        }
+
+        /* Filter Tabs — Clean Segmented Controls */
+        .menu-filters {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            padding: 0.35rem;
+            background: var(--surface-dark);
+            border: 1px solid var(--hairline);
+            box-shadow: var(--glass-shadow);
+            border-radius: 14px;
+            margin-bottom: clamp(1.75rem, 3vh, 2.5rem);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--muted-color);
+            padding: 0.52rem 1.05rem;
+            border-radius: 10px;
+            font-family: var(--font-display);
+            font-size: 0.84rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            color: #ffffff;
+            background: rgba(250, 204, 21, 0.12);
+        }
+
+        .filter-btn.active {
+            background: var(--gold-accent);
+            color: #050506;
+        }
+
+        /* Curved Concave Panoramic Menu Gallery */
+        .menu-gallery-shell {
+            position: relative;
+            background: linear-gradient(160deg, rgba(28, 22, 16, 0.84) 0%, rgba(12, 10, 8, 0.9) 52%, rgba(6, 5, 4, 0.94) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            border-radius: 28px;
+            overflow: hidden;
+            contain: layout paint;
+        }
+
+        .menu-ribbon-stage {
+            position: relative;
+            width: 100%;
+            height: clamp(470px, 60vh, 570px);
+            overflow: hidden;
+            background: transparent;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+
+        .menu-ribbon-stage::before,
+        .menu-ribbon-stage::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: clamp(24px, 4vw, 56px);
+            z-index: 42;
+            pointer-events: none;
+        }
+
+        .menu-ribbon-stage::before {
+            left: 0;
+            background: linear-gradient(90deg, rgba(8, 7, 6, 0.55) 0%, rgba(8, 7, 6, 0) 100%);
+        }
+
+        .menu-ribbon-stage::after {
+            right: 0;
+            background: linear-gradient(270deg, rgba(8, 7, 6, 0.55) 0%, rgba(8, 7, 6, 0) 100%);
+        }
+
+        .menu-ribbon-stage.is-dragging {
+            cursor: grabbing;
+        }
+
+        .menu-ribbon-viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            clip-path: url(#menu-concave-clip);
+            -webkit-clip-path: url(#menu-concave-clip);
+            overflow: hidden;
+        }
+
+        .menu-ribbon-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            perspective: 1350px;
+            transform-style: preserve-3d;
+        }
+
+        .menu-ribbon-frame-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        .menu-swipe-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(10, 9, 8, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.44);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .menu-swipe-btn--prev { left: clamp(0.65rem, 1.4vw, 1.15rem); }
+        .menu-swipe-btn--next { right: clamp(0.65rem, 1.4vw, 1.15rem); }
+
+        .menu-swipe-btn:hover:not(:disabled) {
+            background: var(--gold-accent);
+            border-color: var(--gold-accent);
+            color: #09090b;
+            transform: translateY(-50%) scale(1.07);
+        }
+
+        .menu-swipe-btn:disabled {
+            opacity: 0.28;
+            cursor: default;
+        }
+
+        .menu-card {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: clamp(248px, 27.5vw, 356px);
+            height: 100%;
+            transform-origin: center center;
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+            overflow: hidden;
+            contain: layout style;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            will-change: transform;
+            cursor: pointer;
+        }
+
+        .menu-card::before,
+        .menu-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 22%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .menu-card::before {
+            top: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .menu-card::after {
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .menu-card.is-hidden {
+            display: none;
+        }
+
+        .menu-card-inner {
+            position: absolute;
+            top: 15.2%;
+            bottom: 15.2%;
+            left: clamp(0.95rem, 1.3vw, 1.3rem);
+            right: clamp(0.95rem, 1.3vw, 1.3rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.42rem;
+            z-index: 3;
+            will-change: transform;
+        }
+
+        /* High-Contrast M-Burger Editorial Card Tones */
+        .card-tone-crimson {
+            background: linear-gradient(165deg, #f04522 0%, #c82311 58%, #7a1611 100%);
+            color: #ffffff;
+        }
+        .card-tone-crimson .menu-category { color: #fef08a; }
+        .card-tone-crimson .menu-price { color: rgba(255, 255, 255, 0.85); }
+        .card-tone-crimson .menu-name { color: #ffffff; }
+        .card-tone-crimson .menu-desc { color: rgba(255, 247, 237, 0.88); }
+        .card-tone-crimson .menu-meta {
+            border-top-color: rgba(255, 255, 255, 0.24);
+            color: rgba(255, 247, 237, 0.82);
+        }
+        .card-tone-crimson .menu-photo-stage {
+            background: radial-gradient(circle at 50% 56%, rgba(255, 255, 255, 0.24) 0%, rgba(70, 8, 5, 0.34) 100%);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .card-tone-gold {
+            background: linear-gradient(165deg, #fde047 0%, #facc15 52%, #ca8a04 100%);
+            color: #09090b;
+        }
+        .card-tone-gold .menu-category { color: #7c2d12; }
+        .card-tone-gold .menu-price { color: rgba(9, 9, 11, 0.72); }
+        .card-tone-gold .menu-name { color: #09090b; }
+        .card-tone-gold .menu-desc { color: rgba(15, 15, 18, 0.84); }
+        .card-tone-gold .menu-meta {
+            border-top-color: rgba(9, 9, 11, 0.16);
+            color: rgba(9, 9, 11, 0.72);
+        }
+        .card-tone-gold .menu-try-btn {
+            background: #09090b;
+            border-color: #09090b;
+            color: #facc15;
+        }
+        .card-tone-gold .menu-try-btn:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+        .card-tone-gold .menu-photo-stage {
+            background: radial-gradient(circle at 50% 56%, rgba(255, 255, 255, 0.44) 0%, rgba(113, 63, 18, 0.22) 100%);
+            border-color: rgba(9, 9, 11, 0.16);
+        }
+
+        .card-tone-obsidian {
+            background: linear-gradient(165deg, #1b1916 0%, #0b0a09 62%, #020203 100%);
+            color: #ffffff;
+        }
+        .card-tone-obsidian .menu-category { color: #facc15; }
+        .card-tone-obsidian .menu-price { color: rgba(255, 255, 255, 0.65); }
+        .card-tone-obsidian .menu-name { color: #ffffff; }
+        .card-tone-obsidian .menu-desc { color: rgba(255, 255, 255, 0.78); }
+        .card-tone-obsidian .menu-meta {
+            border-top-color: rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.65);
+        }
+        .card-tone-obsidian .menu-photo-stage {
+            background: radial-gradient(circle at 50% 56%, rgba(250, 204, 21, 0.18) 0%, rgba(0, 0, 0, 0.56) 100%);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .card-tone-cream {
+            background: linear-gradient(165deg, #fbf7ee 0%, #f3ead6 62%, #e2d4b7 100%);
+            color: #111113;
+        }
+        .card-tone-cream .menu-category { color: #c82311; }
+        .card-tone-cream .menu-price { color: rgba(17, 17, 19, 0.62); }
+        .card-tone-cream .menu-name { color: #111113; }
+        .card-tone-cream .menu-desc { color: rgba(24, 24, 27, 0.8); }
+        .card-tone-cream .menu-meta {
+            border-top-color: rgba(17, 17, 19, 0.14);
+            color: rgba(17, 17, 19, 0.68);
+        }
+        .card-tone-cream .menu-try-btn {
+            background: #111113;
+            border-color: #111113;
+            color: #ffffff;
+        }
+        .card-tone-cream .menu-try-btn:hover {
+            background: #facc15;
+            border-color: #facc15;
+            color: #09090b;
+        }
+        .card-tone-cream .menu-photo-stage {
+            background: radial-gradient(circle at 50% 56%, rgba(255, 255, 255, 0.92) 0%, rgba(180, 145, 90, 0.24) 100%);
+            border-color: rgba(17, 17, 19, 0.12);
+        }
+
+        .menu-photo-stage {
+            width: 100%;
+            height: clamp(112px, 16vh, 162px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.45rem;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .menu-photo-stage img {
+            width: 86%;
+            height: 86%;
+            object-fit: contain;
+            image-rendering: high-quality;
+            filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.48));
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+            opacity: 0;
+            pointer-events: none;
+            -webkit-user-drag: none;
+        }
+
+        .menu-photo-stage img.ready {
+            opacity: 1;
+        }
+
+        .menu-card.is-center:hover .menu-photo-stage img {
+            transform: scale(1.07) rotate(-2.5deg);
+        }
+
+        .menu-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .menu-category {
+            font-family: var(--font-display);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .menu-price {
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .menu-name {
+            font-family: var(--font-display);
+            font-size: clamp(0.98rem, 1.15vw, 1.2rem);
+            font-weight: 700;
+            line-height: 1.22;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .menu-desc {
+            font-size: 0.8rem;
+            line-height: 1.45;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .menu-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding-top: 0.55rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 0.72rem;
+            flex-shrink: 0;
+        }
+
+        .menu-try-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 8px;
+            padding: 0.34rem 0.75rem;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .menu-try-btn:hover {
+            background: var(--gold-accent);
+            border-color: var(--gold-accent);
+            color: #09090b;
+        }
+
+        .menu-gallery-footer {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem clamp(1.1rem, 2vw, 1.75rem);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(6, 5, 4, 0.34);
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .menu-gallery-footer-center {
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+        }
+
+        .menu-gallery-footer-right {
+            text-align: right;
+            color: var(--gold-accent);
+        }
+
+        /* Menu Confirmation & Direct Contact Bar */
+        .addons-bar {
+            margin-top: clamp(1.5rem, 2.8vh, 2.25rem);
+            background: var(--surface-dark);
+            border: 1px solid var(--hairline);
+            box-shadow: var(--glass-shadow);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.25rem;
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+        }
+
+        .addons-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: #ffffff;
+        }
+
+        .addons-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .addon-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #ffffff;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .addon-chip:hover {
+            background: var(--gold-accent);
+            border-color: var(--gold-accent);
+            color: #09090b;
+        }
+
+        /* Craft / Ingredients Pillars */
+        .craft-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(1rem, 1.5vw, 1.5rem);
+        }
+
+        .craft-card {
+            background: var(--surface-dark);
+            border: 1px solid var(--hairline);
+            box-shadow: var(--glass-shadow);
+            border-radius: 20px;
+            padding: clamp(1.3rem, 1.7vw, 1.85rem);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .craft-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.34);
+            color: var(--gold-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .craft-card h3 {
+            font-family: var(--font-display);
+            font-size: clamp(1.05rem, 1.15vw, 1.28rem);
+            font-weight: 700;
+        }
+
+        .craft-card p {
+            color: var(--muted-color);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Location & Maps Section */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1.25fr;
+            gap: clamp(1.25rem, 2vw, 2.25rem);
+            align-items: stretch;
+        }
+
+        .location-panel {
+            background: var(--surface-dark);
+            border: 1px solid var(--hairline);
+            box-shadow: var(--glass-shadow);
+            border-radius: 20px;
+            padding: clamp(1.5rem, 2.2vw, 2.4rem);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .info-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--gold-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-label {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--subtle-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .info-value a {
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .info-value a:hover { text-decoration: underline; }
+
+        .location-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            padding-top: 0.5rem;
+        }
+
+        .btn-gold {
+            background: var(--gold-accent);
+            color: #09090b;
+            border: 1px solid var(--gold-accent);
+            padding: 0.78rem 1.5rem;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.78rem 1.4rem;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-2px);
+        }
+
+        .map-frame-wrap {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--hairline);
+            background: rgba(0, 0, 0, 0.4);
+            min-height: 390px;
+            position: relative;
+        }
+
+        .map-frame-wrap iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 390px;
+            border: 0;
+            display: block;
+            filter: contrast(1.05) saturate(1.02);
+        }
+
+        /* Reviews Section */
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: 0.85fr 2fr;
+            gap: clamp(1.25rem, 2vw, 2.25rem);
+            align-items: stretch;
+        }
+
+        .rating-summary {
+            background: var(--surface-dark);
+            border: 1px solid var(--hairline);
+            box-shadow: var(--glass-shadow);
+            border-radius: 20px;
+            padding: clamp(1.5rem, 2.2vw, 2.4rem);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .rating-big {
+            font-family: var(--font-display);
+            font-size: clamp(3.4rem, 5vw, 5rem);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            color: var(--gold-accent);
+        }
+
+        .rating-stars {
+            font-size: 1.2rem;
+            letter-spacing: 0.18em;
+            color: var(--gold-accent);
+        }
+
+        .reviews-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1rem, 1.4vw, 1.5rem);
+        }
+
+        .review-card {
+            background: var(--surface-dark);
+            border: 1px solid var(--hairline);
+            box-shadow: var(--glass-shadow);
+            border-radius: 20px;
+            padding: clamp(1.25rem, 1.7vw, 1.85rem);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.1rem;
+        }
+
+        .review-quote {
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.94rem;
+            line-height: 1.65;
+        }
+
+        .review-author {
+            font-family: var(--font-display);
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .review-source {
+            font-size: 0.78rem;
+            color: var(--subtle-color);
+            margin-top: 0.15rem;
+        }
+
+        /* Footer */
+        .site-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: clamp(2rem, 4vh, 3.2rem) clamp(1.25rem, 3.6vw, 3.6rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .footer-meta {
+            color: var(--subtle-color);
+            font-size: 0.86rem;
+            line-height: 1.55;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        @media (max-width: 1180px) {
+            .header {
+                display: flex;
+                justify-content: space-between;
+            }
+            .nav { display: none; }
+            .product-stage {
+                width: min(40vw, 42vh);
+                height: min(40vw, 42vh);
+                top: 55%;
+                left: 50%;
+            }
+            .hero-left { max-width: 34vw; }
+            .hero-right { max-width: 34vw; }
+            .main-title { font-size: clamp(2.6rem, 6.4vw, 4.3rem); }
+            .side-title { font-size: clamp(1.9rem, 4.3vw, 3rem); }
+            .showcase-side-dock {
+                bottom: clamp(3.3rem, 6.2vh, 4.4rem);
+            }
+            .card {
+                width: clamp(118px, 13.5vw, 148px);
+                padding: 0.55rem;
+                padding-top: 2.5rem;
+            }
+            .card img {
+                width: 66px;
+                height: 66px;
+                margin-top: -3.7rem;
+            }
+            .b1 { left: 26%; }
+            .b3 { left: 60%; }
+            .menu-ribbon-stage { height: clamp(440px, 56vh, 520px); }
+            .menu-card { width: clamp(232px, 34vw, 310px); }
+            .craft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .location-grid { grid-template-columns: 1fr; }
+            .reviews-layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --header-h: 56px;
+            }
+            .header {
+                padding: 0 1rem;
+            }
+            .brand-logo-img {
+                height: 32px;
+            }
+            .contact-btn {
+                padding: 0.42rem 0.9rem;
+                font-size: 0.76rem;
+            }
+            .hero {
+                padding: calc(var(--header-h) + 0.85rem) 5% 3.3rem;
+            }
+            .hero-content {
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: stretch;
+            }
+            .hero-left {
+                position: static;
+                max-width: 100%;
+                height: auto;
+                padding: 0;
+                gap: 0.42rem;
+            }
+            .description { font-size: 0.8rem; max-width: 260px; line-height: 1.45; }
+            .award-badge { display: none; }
+            .hero-right { display: none; }
+            .showcase-side-dock {
+                bottom: 3.1rem;
+                padding-top: 1.3rem;
+            }
+            .card {
+                width: clamp(98px, 26vw, 120px);
+                padding: 0.4rem 0.35rem;
+                padding-top: 1.95rem;
+                border-radius: 12px;
+            }
+            .card img {
+                width: 48px;
+                height: 48px;
+                margin-top: -2.75rem;
+            }
+            .card-info { font-size: 0.68rem; }
+            .scroll-cue {
+                bottom: 0.6rem;
+                font-size: 0.68rem;
+                padding: 0.35rem 0.8rem;
+            }
+            .main-title { font-size: 2.35rem; }
+            .side-title { display: none; }
+            .product-stage {
+                width: min(60vw, 31vh);
+                height: min(60vw, 31vh);
+                top: 56%;
+                left: 50%;
+            }
+            .menu-ribbon-stage { height: clamp(410px, 56vh, 470px); }
+            .menu-card { width: clamp(216px, 60vw, 276px); }
+            .menu-gallery-footer {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 0.3rem;
+            }
+            .menu-gallery-footer-right { text-align: center; }
+            .craft-grid,
+            .reviews-cards { grid-template-columns: 1fr; }
+        }
+
+        /* Desktop Fluid Difference Cursor Effect (Buttermax Style) */
+        #desktop-cursor-canvas,
+        #desktop-cursor-ring {
+            display: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            #desktop-cursor-canvas {
+                display: block;
+                position: fixed;
+                inset: 0;
+                width: 100vw;
+                height: 100vh;
+                pointer-events: none;
+                z-index: 9998;
+                mix-blend-mode: difference;
+            }
+
+            #desktop-cursor-ring {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                border: 1.5px solid rgba(255, 255, 255, 0.92);
+                pointer-events: none;
+                z-index: 9999;
+                mix-blend-mode: difference;
+                transform: translate(-50%, -50%);
+                opacity: 0;
+                transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), height 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, border-width 0.2s ease;
+            }
+
+            #desktop-cursor-ring.is-visible {
+                opacity: 1;
+            }
+
+            #desktop-cursor-ring.is-interactive {
+                width: 36px;
+                height: 36px;
+                border-width: 1.5px;
+            }
+
+            #desktop-cursor-ring.is-dragging {
+                width: 24px;
+                height: 24px;
+                border-width: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="desktop-cursor-canvas" aria-hidden="true"></canvas>
+    <div id="desktop-cursor-ring" aria-hidden="true"></div>
+    <div class="page-backdrop" aria-hidden="true"></div>
+
+    <header class="header" id="site-header">
+        <a href="#home" class="logo" aria-label="M-Burger Home">
+            <img id="header-logo" src="/assets/aistudio/file_0000000087a88211bb10f0f199753be6_b203f0f4.png" alt="M-Burger Logo" class="brand-logo-img" referrerpolicy="no-referrer">
+        </a>
+        <nav class="nav" aria-label="Primary Navigation">
+            <a href="#home" class="nav-item active" data-section="home">Home</a>
+            <a href="#menu" class="nav-item" data-section="menu">Menu</a>
+            <a href="#craft" class="nav-item" data-section="craft">Ingredients</a>
+            <a href="#location" class="nav-item" data-section="location">Centre Point</a>
+            <a href="#reviews" class="nav-item" data-section="reviews">Reviews</a>
+        </nav>
+        <div class="header-actions">
+            <a class="contact-btn" href="https://wa.me/6281265988006?text=Hello%20M-Burger%20Centre%20Point%2C%20I%20would%20like%20to%20inquire%20about%20the%20menu." target="_blank" rel="noopener noreferrer">Contact Us ↗</a>
+        </div>
+    </header>
+
+    <!-- ==================== SECTION 1: FULL-VIEWPORT HERO ==================== -->
+    <section class="hero" id="home">
+        <div id="bubbles-container"></div>
+
+        <div class="hero-content">
+            <div class="leaves-container">
+                <img class="leaf l1" alt="" referrerpolicy="no-referrer">
+                <img class="leaf l2" alt="" referrerpolicy="no-referrer">
+                <img class="leaf l3" alt="" referrerpolicy="no-referrer">
+                <img class="leaf l4" alt="" referrerpolicy="no-referrer">
+            </div>
+
+            <div class="hero-left">
+                <span class="hero-kicker" id="hero-kicker">Centre Point Medan · Burgers</span>
+                <h1 class="main-title">
+                    <span class="outline" id="hero-word-top">Classic</span><br>
+                    <span id="hero-word-bottom">Burger</span>
+                </h1>
+                <p class="description" id="hero-desc">
+                    Juicy seared beef patty, lettuce &amp; fresh tomato.<br>
+                    Zero MSG, housemade sesame bun —<br>
+                    fresh off the grill at Centre Point Medan.
+                </p>
+                <div class="cta-group">
+                    <a class="primary-btn" href="#menu">
+                        Explore Menu
+                        <span class="plus-icon">+</span>
+                    </a>
+                </div>
+                <a class="award-badge" href="#location">
+                    <div class="award-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2.5C8.4 2.5 5.5 5.4 5.5 9C5.5 13.9 12 21.5 12 21.5C12 21.5 18.5 13.9 18.5 9C18.5 5.4 15.6 2.5 12 2.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+                            <circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.9" />
+                        </svg>
+                    </div>
+                    <div class="award-text">
+                        <span class="award-title">CENTRE POINT MEDAN · 4.9★</span>
+                        <span class="award-subtitle">BLOK G NO. III/IV · 11:00–21:30 WIB</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="berries-container-bg">
+                <img class="berry b7" alt="" referrerpolicy="no-referrer">
+                <img class="berry b8" alt="" referrerpolicy="no-referrer">
+                <img class="berry b9" alt="" referrerpolicy="no-referrer">
+            </div>
+
+            <div class="hero-center">
+                <div class="product-stage" id="product-stage">
+                    <img id="product-tray" alt="" class="product-tray-3d" draggable="false" referrerpolicy="no-referrer">
+                    <div class="product-contact-shadow" id="product-contact-shadow"></div>
+                    <img id="product-model" alt="M-Burger Classic Burger" class="main-product-3d" draggable="false" referrerpolicy="no-referrer">
+                </div>
+            </div>
+
+            <div class="berries-container">
+                <img class="berry b1" alt="" referrerpolicy="no-referrer">
+                <img class="berry b2" alt="" referrerpolicy="no-referrer">
+                <img class="berry b3" alt="" referrerpolicy="no-referrer">
+                <img class="berry b4" alt="" referrerpolicy="no-referrer">
+                <img class="berry b5" alt="" referrerpolicy="no-referrer">
+                <img class="berry b6" alt="" referrerpolicy="no-referrer">
+            </div>
+
+            <div class="hero-right">
+                <h2 class="side-title">
+                    <span class="outline" id="side-word-top">Pure</span><br>
+                    <span id="side-word-bottom">Beef</span>
+                </h2>
+            </div>
+
+            <div class="showcase-side-dock showcase-side-dock--left">
+                <div class="card" id="prev-showcase-card" data-flavor="iceCream" role="button" tabindex="0" aria-label="Select previous: Ice Cream">
+                    <img id="prev-card-img" alt="M-Burger Ice Cream" draggable="false" referrerpolicy="no-referrer">
+                    <span class="showcase-role">&larr; Previous</span>
+                    <div class="card-info">
+                        <span id="prev-card-name">Ice Cream</span>
+                        <span id="prev-card-price">Desserts</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="showcase-side-dock showcase-side-dock--right">
+                <div class="card" id="next-showcase-card" data-flavor="classicCheese" role="button" tabindex="0" aria-label="Select next: Classic Cheeseburger">
+                    <img id="next-card-img" alt="M-Burger Classic Cheeseburger" draggable="false" referrerpolicy="no-referrer">
+                    <span class="showcase-role">Next &rarr;</span>
+                    <div class="card-info">
+                        <span id="next-card-name">Classic Cheeseburger</span>
+                        <span id="next-card-price">Burgers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="#menu" class="scroll-cue" id="scroll-cue">
+            <span>Scroll Down · Food &amp; Drinks Menu ↓</span>
+        </a>
+    </section>
+
+    <!-- ==================== SCROLLABLE INFO SECTIONS ==================== -->
+    <main class="page-sections">
+        <!-- Full Menu Section -->
+        <section class="section-wrap" id="menu">
+            <div class="section-header">
+                <div>
+                    <span class="section-eyebrow">M-Burger · Food &amp; Drinks Menu</span>
+                    <h2 class="section-title">Food &amp; Drinks Menu</h2>
+                </div>
+                <p class="section-subtitle">
+                    Burgers, sides, drinks, and desserts crafted at M-Burger Centre Point Medan. Menu items and availability are subject to confirmation by M-Burger.
+                </p>
+            </div>
+
+            <div class="menu-filters" role="tablist" aria-label="Menu Categories">
+                <button type="button" class="filter-btn active" data-filter="all">All Menu (16)</button>
+                <button type="button" class="filter-btn" data-filter="burgers">Burgers (9)</button>
+                <button type="button" class="filter-btn" data-filter="sides">Sides (4)</button>
+                <button type="button" class="filter-btn" data-filter="drinks">Drinks (2)</button>
+                <button type="button" class="filter-btn" data-filter="desserts">Desserts (1)</button>
+            </div>
+
+            <!-- Concave Curved Clip Definition -->
+            <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+                <defs>
+                    <clipPath id="menu-concave-clip" clipPathUnits="objectBoundingBox">
+                        <path id="menu-concave-clip-path" d="M 0,0 C 0.16,0.13 0.30,0.14 0.5,0.14 C 0.70,0.14 0.84,0.13 1,0 L 1,1 C 0.84,0.87 0.70,0.86 0.5,0.86 C 0.30,0.86 0.16,0.87 0,1 Z" />
+                    </clipPath>
+                </defs>
+            </svg>
+
+            <div class="menu-gallery-shell">
+                <div class="menu-ribbon-stage" id="menu-ribbon-stage" aria-label="Swipeable Food and Drinks Menu Gallery">
+                    <div class="menu-ribbon-viewport">
+                        <div class="menu-ribbon-track" id="menu-ribbon-track">
+                            <!-- BURGERS (9) -->
+                            <article class="menu-card card-tone-crimson" data-cat="burgers">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="classicBurger" alt="Classic Burger" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Burgers</span>
+                                        <span class="menu-price">01</span>
+                                    </div>
+                                    <h3 class="menu-name">Classic Burger</h3>
+                                    <p class="menu-desc">
+                                        Juicy seared beef patty with crisp lettuce, fresh tomato, crinkle pickles, caramelized onions, and house signature sauce on a toasted sesame bun.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Housemade Bun</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="classicBurger">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-gold" data-cat="burgers">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="classicCheese" alt="Classic Cheeseburger" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Burgers</span>
+                                        <span class="menu-price">02</span>
+                                    </div>
+                                    <h3 class="menu-name">Classic Cheeseburger</h3>
+                                    <p class="menu-desc">
+                                        Thick seared beef patty topped with melted cheddar cheese, caramelized onions, crisp lettuce, ripe tomato, pickles, and signature sauce.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Melted Cheddar</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="classicCheese">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-obsidian" data-cat="burgers">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="doubleCheese" alt="Double Cheeseburger" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Burgers</span>
+                                        <span class="menu-price">03</span>
+                                    </div>
+                                    <h3 class="menu-name">Double Cheeseburger</h3>
+                                    <p class="menu-desc">
+                                        Two juicy seared beef patties layered with melted American cheddar, crisp lettuce, tomato, crinkle pickles, and caramelized onions.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Double Patty</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="doubleCheese">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-cream" data-cat="burgers">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="doubleDouble" alt="Double Double Cheeseburger" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Burgers</span>
+                                        <span class="menu-price">04</span>
+                                    </div>
+                                    <h3 class="menu-name">Double Double Cheeseburger</h3>
+                                    <p class="menu-desc">
+                                        Twin thick seared beef patties stacked with double cheddar cheese layers, fresh crisp greens, tomato, pickles, and caramelized onions.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>2x Beef · 2x Cheese</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="doubleDouble">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-crimson" data-cat="burgers">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="smash" alt="Double Smash" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Burgers</span>
+                                        <span class="menu-price">05</span>
+                                    </div>
+                                    <h3 class="menu-name">Double Smash</h3>
+                                    <p class="menu-desc">
+                                        Double lacy-seared smashed beef patties, double melted cheddar cheese, caramelized onions, crisp lettuce, pickles, and signature sauce.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Signature Smash</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="smash">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-gold" data-cat="burgers">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="frenchBurger" alt="French Burger" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Burgers</span>
+                                        <span class="menu-price">06</span>
+                                    </div>
+                                    <h3 class="menu-name">French Burger</h3>
+                                    <p class="menu-desc">
+                                        Seared beef patty, melted cheddar, golden crispy french fries layered right inside the toasted brioche bun with caramelized onions &amp; creamy sauce.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>With Crispy Fries</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="frenchBurger">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-obsidian" data-cat="burgers">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="twobyone" alt="Two-By-One" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Burgers</span>
+                                        <span class="menu-price">07</span>
+                                    </div>
+                                    <h3 class="menu-name">Two-By-One</h3>
+                                    <p class="menu-desc">
+                                        Two generous beef patties paired with one slice of melted cheddar, sweet caramelized onions, crinkle pickles, lettuce, and house burger sauce.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>2x Beef · 1x Cheese</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="twobyone">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-cream" data-cat="burgers">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="chickenCheese" alt="Chicken Burger with American Cheese Sauce" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Burgers</span>
+                                        <span class="menu-price">08</span>
+                                    </div>
+                                    <h3 class="menu-name">Chicken Burger with American Cheese Sauce</h3>
+                                    <p class="menu-desc">
+                                        Thick hand-breaded crispy chicken breast fillet generously topped with warm creamy American cheese sauce and crisp shredded slaw.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>American Cheese Sauce</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="chickenCheese">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-gold" data-cat="burgers">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="chickenHoney" alt="Chicken Burger with Honey &amp; Mustard Sauce" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Burgers</span>
+                                        <span class="menu-price">09</span>
+                                    </div>
+                                    <h3 class="menu-name">Chicken Burger with Honey &amp; Mustard Sauce</h3>
+                                    <p class="menu-desc">
+                                        Thick hand-breaded crispy chicken breast fillet finished with sweet-tangy Honey &amp; Mustard sauce and crisp slaw on a toasted brioche bun.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Honey &amp; Mustard</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="chickenHoney">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- SIDES (4) -->
+                            <article class="menu-card card-tone-obsidian" data-cat="sides">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="frenchFries" alt="French Fries" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Sides</span>
+                                        <span class="menu-price">10</span>
+                                    </div>
+                                    <h3 class="menu-name">French Fries</h3>
+                                    <p class="menu-desc">
+                                        Classic crispy golden fries sliced fresh daily from highland Berastagi potatoes and seasoned lightly with sea salt.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Classic Cut</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="frenchFries">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-crimson" data-cat="sides">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="wildFries" alt="Wild Fries" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Sides</span>
+                                        <span class="menu-price">11</span>
+                                    </div>
+                                    <h3 class="menu-name">Wild Fries</h3>
+                                    <p class="menu-desc">
+                                        Hand-cut Berastagi fries loaded generously with melted cheddar cheese sauce, signature house dressing, and fresh herbs.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>House Loaded</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="wildFries">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-cream" data-cat="sides">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="cheeseOnionFries" alt="Cheese &amp; Onion Caramel Fries" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Sides</span>
+                                        <span class="menu-price">12</span>
+                                    </div>
+                                    <h3 class="menu-name">Cheese &amp; Onion Caramel Fries</h3>
+                                    <p class="menu-desc">
+                                        Golden hand-cut fries smothered in rich warm cheddar cheese sauce and topped with slow-caramelized sweet onions.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Cheddar &amp; Caramel Onion</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="cheeseOnionFries">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-gold" data-cat="sides">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="potatoFries" alt="Potato Fries" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Sides</span>
+                                        <span class="menu-price">13</span>
+                                    </div>
+                                    <h3 class="menu-name">Potato Fries</h3>
+                                    <p class="menu-desc">
+                                        Freshly cut highland Berastagi potato fries cooked crisp on the outside and tender on the inside—simple and hearty.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Berastagi Potatoes</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="potatoFries">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- DRINKS (2) -->
+                            <article class="menu-card card-tone-crimson" data-cat="drinks">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="badak" alt="Badak" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Drinks</span>
+                                        <span class="menu-price">14</span>
+                                    </div>
+                                    <h3 class="menu-name">Badak</h3>
+                                    <p class="menu-desc">
+                                        North Sumatra's iconic chilled sarsaparilla soda—frothy, brisk, and cold over crystal ice as a classic Medan burger pairing.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Medan Classic</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="badak">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="menu-card card-tone-obsidian" data-cat="drinks">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="iceLemonTea" alt="Ice Lemon Tea" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Drinks</span>
+                                        <span class="menu-price">15</span>
+                                    </div>
+                                    <h3 class="menu-name">Ice Lemon Tea</h3>
+                                    <p class="menu-desc">
+                                        Freshly brewed chilled black tea served over ice cubes with zesty yellow lemon slices and refreshing citrus finish.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Brewed Fresh</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="iceLemonTea">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- DESSERTS (1) -->
+                            <article class="menu-card card-tone-cream" data-cat="desserts">
+                                <div class="menu-card-inner">
+                                    <div class="menu-photo-stage">
+                                        <img data-menu-img="iceCream" alt="Ice Cream" referrerpolicy="no-referrer">
+                                    </div>
+                                    <div class="menu-card-top">
+                                        <span class="menu-category">Desserts</span>
+                                        <span class="menu-price">16</span>
+                                    </div>
+                                    <h3 class="menu-name">Ice Cream</h3>
+                                    <p class="menu-desc">
+                                        Smooth creamy house ice cream served chilled in a tall diner glass to cool down after fresh smash burgers and fries.
+                                    </p>
+                                    <div class="menu-meta">
+                                        <span>Chilled Treat</span>
+                                        <button type="button" class="menu-try-btn" data-switch-hero="iceCream">Showcase ↑</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <svg class="menu-ribbon-frame-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="menu-arc-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="rgba(255, 255, 255, 0.04)" />
+                                <stop offset="18%" stop-color="rgba(255, 255, 255, 0.24)" />
+                                <stop offset="50%" stop-color="rgba(250, 204, 21, 0.36)" />
+                                <stop offset="82%" stop-color="rgba(255, 255, 255, 0.24)" />
+                                <stop offset="100%" stop-color="rgba(255, 255, 255, 0.04)" />
+                            </linearGradient>
+                        </defs>
+                        <path id="menu-arc-top" d="M 0,0 C 160,65 300,70 500,70 C 700,70 840,65 1000,0" fill="none" stroke="url(#menu-arc-stroke)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+                        <path id="menu-arc-bottom" d="M 0,500 C 160,435 300,430 500,430 C 700,430 840,435 1000,500" fill="none" stroke="url(#menu-arc-stroke)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+                    </svg>
+
+                    <button type="button" class="menu-swipe-btn menu-swipe-btn--prev" id="menu-prev-btn" aria-label="Swipe left to previous menu item">&larr;</button>
+                    <button type="button" class="menu-swipe-btn menu-swipe-btn--next" id="menu-next-btn" aria-label="Swipe right to next menu item">&rarr;</button>
+                </div>
+
+                <div class="menu-gallery-footer">
+                    <span>M-BURGER · CENTRE POINT MEDAN</span>
+                    <span class="menu-gallery-footer-center" id="menu-carousel-counter">01 / 16 · CLASSIC BURGER</span>
+                    <span class="menu-gallery-footer-right">SWIPE LEFT OR RIGHT &larr; &rarr;</span>
+                </div>
+            </div>
+
+            <div class="addons-bar">
+                <div>
+                    <span class="addons-title">Menu items and availability are subject to confirmation by M-Burger.</span>
+                    <p class="footer-meta" style="margin-top: 0.25rem;">For the latest prices and menu information, please contact M-Burger directly.</p>
+                </div>
+                <div class="addons-pills">
+                    <a class="addon-chip" href="https://wa.me/6281265988006?text=Hello%20M-Burger%20Centre%20Point%2C%20I%20would%20like%20to%20inquire%20about%20the%20menu." target="_blank" rel="noopener noreferrer" style="text-decoration: none;">WhatsApp +62 812-6598-8006 ↗</a>
+                    <a class="addon-chip" href="https://maps.app.goo.gl/C8ptAptA1arLND8b6?g_st=ac" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">M-Burger Centre Point ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Craft & Ingredients Section -->
+        <section class="section-wrap" id="craft">
+            <div class="section-header">
+                <div>
+                    <span class="section-eyebrow">Zero Compromise</span>
+                    <h2 class="section-title">What Goes Inside</h2>
+                </div>
+                <p class="section-subtitle">
+                    Part of the Clapham Company culinary group in Medan, every burger is smashed and dressed fresh with zero MSG and locally sourced produce.
+                </p>
+            </div>
+
+            <div class="craft-grid">
+                <div class="craft-card">
+                    <div class="craft-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L15 8.5L22 9.3L17 14L18.2 21L12 17.7L5.8 21L7 14L2 9.3L9 8.5L12 2Z" />
+                        </svg>
+                    </div>
+                    <h3>Zero MSG</h3>
+                    <p>Pure Aussie &amp; US beef, real cheddar, and housemade sauces seasoned cleanly without artificial flavor enhancers.</p>
+                </div>
+
+                <div class="craft-card">
+                    <div class="craft-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                        </svg>
+                    </div>
+                    <h3>Housemade Buns</h3>
+                    <p>Soft, pillowy sesame brioche buns baked in-house daily so every juicy smash patty holds together cleanly.</p>
+                </div>
+
+                <div class="craft-card">
+                    <div class="craft-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22c4-4 6-7.5 6-11a6 6 0 1 0-12 0c0 3.5 2 7 6 11z" />
+                        </svg>
+                    </div>
+                    <h3>Berastagi Potatoes</h3>
+                    <p>Hand-cut fresh every morning from highland Berastagi potatoes—never frozen factory fries.</p>
+                </div>
+
+                <div class="craft-card">
+                    <div class="craft-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10h18M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+                        </svg>
+                    </div>
+                    <h3>Modern Cozy Dining</h3>
+                    <p>Warm contemporary shophouse interior with city-street views along Jl. Timor at Centre Point Medan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Maps Info Section -->
+        <section class="section-wrap" id="location">
+            <div class="section-header">
+                <div>
+                    <span class="section-eyebrow">Google Maps Listing</span>
+                    <h2 class="section-title">Visit Centre Point</h2>
+                </div>
+                <p class="section-subtitle">
+                    Ground-floor shophouse entrance right at Mall Centre Point Medan—easy access for dine-in, takeaway, and GrabFood / GoFood riders.
+                </p>
+            </div>
+
+            <div class="location-grid">
+                <div class="location-panel">
+                    <div class="info-rows">
+                        <div class="info-row">
+                            <div class="info-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21s-7-6.4-7-11.5a7 7 0 1 1 14 0C19 14.6 12 21 12 21z" />
+                                    <circle cx="12" cy="9.5" r="2.5" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="info-label">Address · M-Burger, Centre Point</div>
+                                <div class="info-value">
+                                    Komp. Ruko Centre Point Medan Blok G No. III/IV - G Floor,<br>
+                                    Jl. Timor, Gg. Buntu, Kec. Medan Tim.,<br>
+                                    Kota Medan, Sumatera Utara 20231, Indonesia
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <polyline points="12 7 12 12 15.5 14" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="info-label">Opening Hours</div>
+                                <div class="info-value">Open Daily · <strong>11:00 – 21:30 WIB</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="info-label">WhatsApp &amp; Takeaway</div>
+                                <div class="info-value"><a href="https://wa.me/6281265988006?text=Hello%20M-Burger%20Centre%20Point%2C%20I%20would%20like%20to%20inquire%20about%20the%20menu." target="_blank" rel="noopener noreferrer">+62 812-6598-8006</a></div>
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                                    <polyline points="9 22 9 12 15 12 15 22" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="info-label">Delivery &amp; Other Branch</div>
+                                <div class="info-value">
+                                    Available on <strong>GrabFood</strong> &amp; <strong>GoFood</strong> (M-Burger Centre Point)<br>
+                                    Sister Medan branch: Jl. Kalingga No. 14, Petisah Tengah
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="location-actions">
+                        <a class="btn-gold" href="https://maps.app.goo.gl/C8ptAptA1arLND8b6?g_st=ac" target="_blank" rel="noopener noreferrer">
+                            Open in Google Maps ↗
+                        </a>
+                        <a class="btn-ghost" href="https://wa.me/6281265988006?text=Hello%20M-Burger%20Centre%20Point%2C%20I%20would%20like%20to%20inquire%20about%20the%20menu." target="_blank" rel="noopener noreferrer">
+                            WhatsApp Restaurant ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="map-frame-wrap">
+                    <iframe
+                        title="M-Burger Centre Point Medan Location Map"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.google.com/maps?q=M-Burger,+Centre+Point,+Jl.+Timor,+Medan&output=embed">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="section-wrap" id="reviews">
+            <div class="section-header">
+                <div>
+                    <span class="section-eyebrow">Community Love</span>
+                    <h2 class="section-title">Rated 4.9 in Medan</h2>
+                </div>
+                <p class="section-subtitle">
+                    Praised across Google Maps, GrabFood, and Medan food communities for juicy smash patties, thick tender chicken fillets, and warm ambiance.
+                </p>
+            </div>
+
+            <div class="reviews-layout">
+                <div class="rating-summary">
+                    <div class="rating-big">4.9</div>
+                    <div class="rating-stars">★★★★★</div>
+                    <p class="menu-desc">
+                        Consistently top-rated across hundreds of diners at M-Burger Centre Point &amp; Jl. Kalingga Medan.
+                    </p>
+                </div>
+
+                <div class="reviews-cards">
+                    <article class="review-card">
+                        <p class="review-quote">
+                            "The Double Smash is consistently juicy, deeply seasoned, and nails that crispy lacy edge every single time without feeling heavy."
+                        </p>
+                        <div>
+                            <div class="review-author">Medan Burger Diners</div>
+                            <div class="review-source">Centre Point · Dine-in &amp; GrabFood</div>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <p class="review-quote">
+                            "Their Chicken Burger with Honey &amp; Mustard sauce uses a real thick, tender chicken breast fillet—never thin or dry."
+                        </p>
+                        <div>
+                            <div class="review-author">Local Food Reviewers</div>
+                            <div class="review-source">Chicken Burger Highlight</div>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <p class="review-quote">
+                            "Clean modern interior, warm lighting, and great views out to Jl. Timor—an easy favorite for chilling at Centre Point."
+                        </p>
+                        <div>
+                            <div class="review-author">Evening Regulars</div>
+                            <div class="review-source">Komp. Ruko Centre Point Blok G</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a href="#home" class="logo">
+            <img id="footer-logo" src="/assets/aistudio/file_0000000087a88211bb10f0f199753be6_b203f0f4.png" alt="M-Burger Logo" class="brand-logo-img" referrerpolicy="no-referrer">
+        </a>
+        <div class="footer-meta">
+            M-Burger · Komp. Ruko Centre Point Medan Blok G No. III/IV, Jl. Timor, Medan 20231 · Open Daily 11:00–21:30 WIB
+        </div>
+    </footer>
+
+    <script>
+        const RAW_ASSETS = {
+            logo: '/assets/aistudio/file_0000000087a88211bb10f0f199753be6_b203f0f4.png',
+            tray: '/src/assets/images/diner_serving_tray_1796451980397.jpg',
+            classicBurger: '/src/assets/images/classic_burger_1796459286901.jpg',
+            classicCheese: '/src/assets/images/classic_cheese_burger_1796450789660.jpg',
+            doubleCheese: '/src/assets/images/double_double_burger_1796459286785.jpg',
+            doubleDouble: '/src/assets/images/double_double_burger_1796459286785.jpg',
+            smash: '/src/assets/images/double_smash_burger_1796450147841.jpg',
+            frenchBurger: '/src/assets/images/french_burger_1796459286443.jpg',
+            twobyone: '/src/assets/images/two_by_one_burger_1796450790708.jpg',
+            chickenCheese: '/src/assets/images/chicken_cheese_burger_1796459287746.jpg',
+            chickenHoney: '/src/assets/images/crispy_chicken_burger_1796450148535.jpg',
+            frenchFries: '/src/assets/images/hand_cut_fries_1796454692307.jpg',
+            wildFries: '/src/assets/images/wild_fries_1796450790553.jpg',
+            cheeseOnionFries: '/src/assets/images/cheese_onion_fries_1796459287683.jpg',
+            potatoFries: '/src/assets/images/hand_cut_fries_1796454692307.jpg',
+            badak: '/assets/aistudio/Screenshot_20261205_154314_Google_c643075d.jpg',
+            iceLemonTea: '/src/assets/images/ice_lemon_tea_1796450791162.jpg',
+            iceCream: '/src/assets/images/vanilla_fudge_sundae_1796454692327.jpg',
+            tomato: '/src/assets/images/tomato_slice_1796450148674.jpg',
+            pickle: '/src/assets/images/pickle_chip_1796450149584.jpg',
+            lettuce: '/src/assets/images/lettuce_leaf_1796450149498.jpg',
+            fry: '/src/assets/images/floating_french_fry_1796451240089.jpg',
+            potato: '/src/assets/images/berastagi_potato_1796451240285.jpg',
+            patty: '/src/assets/images/smash_beef_patty_1796451241004.jpg',
+            sauceRed: '/assets/aistudio/Screenshot_20261205_131936_Google_00566a56.jpg',
+            sauceYellow: '/assets/aistudio/Screenshot_20261205_131932_Google_0506c03e.jpg',
+            paper: '/src/assets/images/burger_paper_wrap_1796451242246.jpg',
+            lemon: '/src/assets/images/lemon_slice_1796452492975.jpg',
+            ice: '/src/assets/images/crystal_ice_cube_1796452492770.jpg',
+            mint: '/src/assets/images/fresh_mint_leaf_1796452493922.jpg',
+            sarsaparilla: '/src/assets/images/sarsaparilla_root_plant_1796460612231.jpg',
+            chocolate: '/src/assets/images/chocolate_chunk_1796454692410.jpg',
+            cherry: '/src/assets/images/maraschino_cherry_1796454695233.jpg'
+        };
+
+        const FLAVORS = {
+            classicBurger: {
+                key: 'classicBurger',
+                alt: 'M-Burger Classic Burger',
+                wordTop: 'Classic',
+                wordBottom: 'Burger',
+                desc: 'Juicy seared beef patty, lettuce &amp; fresh tomato.<br>Zero MSG, housemade sesame bun —<br>fresh off the grill at Centre Point Medan.',
+                sideTop: 'Pure',
+                sideBottom: 'Beef',
+                colors: { inner: '#fef08a', mid: '#6b5208', outer: '#060607' },
+                floating: ['patty', 'tomato', 'sauceRed', 'pickle', 'sauceYellow', 'paper', 'pickle', 'patty', 'tomato'],
+                drifters: ['lettuce', 'paper', 'lettuce', 'paper'],
+                isDrink: false
+            },
+            classicCheese: {
+                key: 'classicCheese',
+                alt: 'M-Burger Classic Cheeseburger',
+                wordTop: 'Classic',
+                wordBottom: 'Cheeseburger',
+                desc: 'Thick seared beef patty &amp; melted cheddar.<br>Caramelized onions, crisp pickles &amp; signature sauce —<br>timeless craft at Centre Point Medan.',
+                sideTop: 'Melted',
+                sideBottom: 'Cheddar',
+                colors: { inner: '#fef9c3', mid: '#735809', outer: '#060607' },
+                floating: ['tomato', 'patty', 'sauceYellow', 'pickle', 'paper', 'sauceRed', 'tomato', 'pickle', 'patty'],
+                drifters: ['paper', 'lettuce', 'paper', 'lettuce'],
+                isDrink: false
+            },
+            doubleCheese: {
+                key: 'doubleCheese',
+                alt: 'M-Burger Double Cheeseburger',
+                wordTop: 'Double',
+                wordBottom: 'Cheeseburger',
+                desc: 'Two juicy seared beef patties &amp; melted cheddar.<br>Crisp lettuce, tomato &amp; sweet caramelized onions —<br>built hearty for Medan burger lovers.',
+                sideTop: 'Double',
+                sideBottom: 'Stack',
+                colors: { inner: '#fde047', mid: '#644c07', outer: '#060607' },
+                floating: ['patty', 'tomato', 'sauceRed', 'patty', 'pickle', 'sauceYellow', 'paper', 'tomato', 'pickle'],
+                drifters: ['lettuce', 'paper', 'patty', 'lettuce'],
+                isDrink: false
+            },
+            doubleDouble: {
+                key: 'doubleDouble',
+                alt: 'M-Burger Double Double Cheeseburger',
+                wordTop: 'Double',
+                wordBottom: 'Double',
+                desc: 'Two stacked beef patties &amp; double cheddar layers.<br>Tomato, crisp greens, pickles &amp; caramelized onions —<br>maximum grilled flavor in every bite.',
+                sideTop: '2x Beef',
+                sideBottom: '2x Cheese',
+                colors: { inner: '#fef08a', mid: '#5f4807', outer: '#060607' },
+                floating: ['patty', 'sauceYellow', 'patty', 'pickle', 'sauceRed', 'tomato', 'paper', 'patty', 'pickle'],
+                drifters: ['paper', 'lettuce', 'patty', 'paper'],
+                isDrink: false
+            },
+            smash: {
+                key: 'smash',
+                alt: 'M-Burger Double Smash',
+                wordTop: 'Double',
+                wordBottom: 'Smash',
+                desc: 'Double lacy-seared beef &amp; melted cheddar.<br>Zero MSG, fresh housemade sesame bun —<br>hot off the grill at Centre Point Medan.',
+                sideTop: 'Sizzling',
+                sideBottom: 'Craft',
+                colors: { inner: '#fde047', mid: '#6b5208', outer: '#060607' },
+                floating: ['patty', 'tomato', 'sauceRed', 'pickle', 'sauceYellow', 'paper', 'pickle', 'patty', 'tomato'],
+                drifters: ['lettuce', 'paper', 'lettuce', 'paper'],
+                isDrink: false
+            },
+            frenchBurger: {
+                key: 'frenchBurger',
+                alt: 'M-Burger French Burger',
+                wordTop: 'French',
+                wordBottom: 'Burger',
+                desc: 'Seared beef patty &amp; melted cheddar with crisp fries inside.<br>Caramelized onions &amp; creamy dressing on toasted brioche —<br>bold crunch meets juicy grilled beef.',
+                sideTop: 'Crispy',
+                sideBottom: 'Twist',
+                colors: { inner: '#fef9c3', mid: '#6f5509', outer: '#060607' },
+                floating: ['fry', 'patty', 'potato', 'sauceYellow', 'paper', 'fry', 'sauceRed', 'patty', 'potato'],
+                drifters: ['paper', 'fry', 'lettuce', 'potato'],
+                isDrink: false
+            },
+            twobyone: {
+                key: 'twobyone',
+                alt: 'M-Burger Two-By-One',
+                wordTop: 'Two By',
+                wordBottom: 'One',
+                desc: 'Twin seared beef patties &amp; one slice of melted cheddar.<br>Stacked with caramelized onions, pickles &amp; lettuce —<br>rich beef-forward balance at Centre Point.',
+                sideTop: 'Stacked',
+                sideBottom: 'Beef',
+                colors: { inner: '#fef08a', mid: '#5c4507', outer: '#060607' },
+                floating: ['patty', 'sauceRed', 'patty', 'paper', 'pickle', 'sauceYellow', 'tomato', 'patty', 'pickle'],
+                drifters: ['paper', 'lettuce', 'patty', 'lettuce'],
+                isDrink: false
+            },
+            chickenCheese: {
+                key: 'chickenCheese',
+                alt: 'Chicken Burger with American Cheese Sauce',
+                wordTop: 'Chicken',
+                wordBottom: 'Cheese Sauce',
+                desc: 'Thick hand-breaded crispy chicken breast fillet.<br>Drenched in rich creamy American cheese sauce &amp; slaw —<br>freshly fried at Centre Point Medan.',
+                sideTop: 'Creamy',
+                sideBottom: 'Crunch',
+                colors: { inner: '#fef9c3', mid: '#755a0a', outer: '#060607' },
+                floating: ['sauceYellow', 'paper', 'pickle', 'sauceYellow', 'tomato', 'paper', 'sauceYellow', 'pickle', 'tomato'],
+                drifters: ['lettuce', 'paper', 'lettuce', 'paper'],
+                isDrink: false
+            },
+            chickenHoney: {
+                key: 'chickenHoney',
+                alt: 'Chicken Burger with Honey &amp; Mustard Sauce',
+                wordTop: 'Chicken',
+                wordBottom: 'Honey Mustard',
+                desc: 'Thick hand-breaded chicken fillet &amp; honey mustard.<br>Housemade toasted brioche &amp; crisp slaw —<br>sweet, tangy crunch straight from the kitchen.',
+                sideTop: 'Golden',
+                sideBottom: 'Glaze',
+                colors: { inner: '#fef08a', mid: '#6d5309', outer: '#060607' },
+                floating: ['sauceYellow', 'pickle', 'paper', 'tomato', 'sauceRed', 'sauceYellow', 'pickle', 'tomato', 'paper'],
+                drifters: ['lettuce', 'paper', 'lettuce', 'paper'],
+                isDrink: false
+            },
+            frenchFries: {
+                key: 'frenchFries',
+                alt: 'M-Burger French Fries',
+                wordTop: 'French',
+                wordBottom: 'Fries',
+                desc: 'Real highland Berastagi potatoes sliced fresh daily.<br>Double-fried golden with sea salt —<br>the crisp classic side for every burger.',
+                sideTop: 'Golden',
+                sideBottom: 'Cut',
+                colors: { inner: '#fef9c3', mid: '#735809', outer: '#060607' },
+                floating: ['fry', 'potato', 'sauceRed', 'fry', 'paper', 'sauceYellow', 'potato', 'fry', 'potato'],
+                drifters: ['potato', 'paper', 'fry', 'potato'],
+                isDrink: false,
+                upright: true
+            },
+            wildFries: {
+                key: 'wildFries',
+                alt: 'M-Burger Wild Fries',
+                wordTop: 'Loaded',
+                wordBottom: 'Wild Fries',
+                desc: 'Hand-cut daily from Berastagi highland potatoes.<br>Smothered in warm cheddar &amp; savory signature sauce —<br>golden crisp to the very last fry.',
+                sideTop: 'Loaded',
+                sideBottom: 'Cheddar',
+                colors: { inner: '#fde047', mid: '#674f08', outer: '#060607' },
+                floating: ['fry', 'potato', 'sauceYellow', 'fry', 'sauceRed', 'potato', 'fry', 'potato', 'paper'],
+                drifters: ['potato', 'paper', 'fry', 'potato'],
+                isDrink: false,
+                upright: false
+            },
+            cheeseOnionFries: {
+                key: 'cheeseOnionFries',
+                alt: 'Cheese &amp; Onion Caramel Fries',
+                wordTop: 'Cheese &amp;',
+                wordBottom: 'Caramel Fries',
+                desc: 'Golden hand-cut fries crowned with melted cheddar sauce.<br>Finished with sweet slow-caramelized onions —<br>rich savory comfort in every bite.',
+                sideTop: 'Sweet',
+                sideBottom: 'Savory',
+                colors: { inner: '#fef08a', mid: '#6b5208', outer: '#060607' },
+                floating: ['fry', 'sauceYellow', 'potato', 'fry', 'paper', 'sauceYellow', 'potato', 'fry', 'sauceRed'],
+                drifters: ['potato', 'fry', 'paper', 'potato'],
+                isDrink: false,
+                upright: false
+            },
+            potatoFries: {
+                key: 'potatoFries',
+                alt: 'M-Burger Potato Fries',
+                wordTop: 'Potato',
+                wordBottom: 'Fries',
+                desc: 'Fresh-sliced Berastagi highland potatoes.<br>Crisp golden crust with fluffy warm center —<br>made to dip with signature M-Burger sauces.',
+                sideTop: 'Fresh',
+                sideBottom: 'Highland',
+                colors: { inner: '#fde047', mid: '#644c07', outer: '#060607' },
+                floating: ['potato', 'fry', 'sauceRed', 'potato', 'paper', 'sauceYellow', 'fry', 'potato', 'fry'],
+                drifters: ['potato', 'paper', 'fry', 'potato'],
+                isDrink: false,
+                upright: true
+            },
+            badak: {
+                key: 'badak',
+                alt: 'M-Burger Badak Sarsaparilla',
+                wordTop: 'Chilled',
+                wordBottom: 'Badak',
+                desc: 'Medan &amp; North Sumatra&rsquo;s iconic sarsaparilla soda.<br>Chilled carbonated glass bottle with crisp botanical fizz —<br>the authentic local burger pairing.',
+                sideTop: 'Medan',
+                sideBottom: 'Classic',
+                colors: { inner: '#fef08a', mid: '#5f4807', outer: '#060607' },
+                floating: ['ice', 'sarsaparilla', 'ice', 'sarsaparilla', 'ice', 'ice', 'sarsaparilla', 'ice', 'sarsaparilla'],
+                drifters: ['sarsaparilla', 'ice', 'sarsaparilla', 'ice'],
+                isDrink: true,
+                upright: true
+            },
+            iceLemonTea: {
+                key: 'iceLemonTea',
+                alt: 'M-Burger Ice Lemon Tea',
+                wordTop: 'Ice Lemon',
+                wordBottom: 'Tea',
+                desc: 'Freshly brewed iced black tea over crystal ice.<br>Sun-ripened yellow lemon wheels &amp; chilled mint —<br>crisp refreshment with every hot smash burger.',
+                sideTop: 'Chilled',
+                sideBottom: 'Brew',
+                colors: { inner: '#fef9c3', mid: '#725709', outer: '#060607' },
+                floating: ['lemon', 'ice', 'mint', 'lemon', 'ice', 'ice', 'lemon', 'mint', 'ice'],
+                drifters: ['mint', 'lemon', 'ice', 'mint'],
+                isDrink: true,
+                upright: true
+            },
+            iceCream: {
+                key: 'iceCream',
+                alt: 'M-Burger Ice Cream',
+                wordTop: 'Creamy',
+                wordBottom: 'Ice Cream',
+                desc: 'Velvety vanilla soft-serve swirled high in chilled glass.<br>Sweet, smooth diner indulgence —<br>the cool finish after the grill at Centre Point.',
+                sideTop: 'Cool',
+                sideBottom: 'Sweet',
+                colors: { inner: '#fef08a', mid: '#674f08', outer: '#060607' },
+                floating: ['cherry', 'chocolate', 'ice', 'chocolate', 'cherry', 'ice', 'chocolate', 'cherry', 'chocolate'],
+                drifters: ['cherry', 'chocolate', 'ice', 'chocolate'],
+                isDrink: false,
+                upright: true,
+                isDessert: true
+            }
+        };
+
+        const FLAVOR_CARDS_META = {
+            classicBurger: { name: 'Classic Burger', price: 'Burgers' },
+            classicCheese: { name: 'Classic Cheeseburger', price: 'Burgers' },
+            doubleCheese: { name: 'Double Cheeseburger', price: 'Burgers' },
+            doubleDouble: { name: 'Double Double', price: 'Burgers' },
+            smash: { name: 'Double Smash', price: 'Burgers' },
+            frenchBurger: { name: 'French Burger', price: 'Burgers' },
+            twobyone: { name: 'Two-By-One', price: 'Burgers' },
+            chickenCheese: { name: 'Chicken Cheese', price: 'Burgers' },
+            chickenHoney: { name: 'Chicken Honey Mustard', price: 'Burgers' },
+            frenchFries: { name: 'French Fries', price: 'Sides' },
+            wildFries: { name: 'Wild Fries', price: 'Sides' },
+            cheeseOnionFries: { name: 'Cheese & Caramel Fries', price: 'Sides' },
+            potatoFries: { name: 'Potato Fries', price: 'Sides' },
+            badak: { name: 'Badak', price: 'Drinks' },
+            iceLemonTea: { name: 'Ice Lemon Tea', price: 'Drinks' },
+            iceCream: { name: 'Ice Cream', price: 'Desserts' }
+        };
+
+        const FLAVOR_ORDER = [
+            'classicBurger',
+            'classicCheese',
+            'doubleCheese',
+            'doubleDouble',
+            'smash',
+            'frenchBurger',
+            'twobyone',
+            'chickenCheese',
+            'chickenHoney',
+            'frenchFries',
+            'wildFries',
+            'cheeseOnionFries',
+            'potatoFries',
+            'badak',
+            'iceLemonTea',
+            'iceCream'
+        ];
+        const BERRY_OPACITIES = [1, 1, 1, 1, 1, 1, 0.78, 0.68, 0.78];
+        const LEAF_OPACITIES = [0.9, 0.42, 0.85, 0.34];
+        const CUTOUTS = {};
+
+        const FLAVOR_MOTION = {
+            classicBurger: { bobY: 8, bobX: 3, rotZ: 2.2, scaleAmp: 0.02, freq: 1.25 },
+            classicCheese: { bobY: 10, bobX: 0, rotZ: 3.2, scaleAmp: 0.025, freq: 1.1 },
+            doubleCheese: { bobY: 11, bobX: 5, rotZ: 2.8, scaleAmp: 0.022, freq: 1.35 },
+            doubleDouble: { bobY: 13, bobX: 2, rotZ: 1.8, scaleAmp: 0.03, freq: 0.95 },
+            smash: { bobY: 9, bobX: 4, rotZ: 3.8, scaleAmp: 0.032, freq: 1.65 },
+            frenchBurger: { bobY: 10, bobX: 7, rotZ: 4.0, scaleAmp: 0.02, freq: 1.15 },
+            twobyone: { bobY: 11, bobX: -5, rotZ: 3.5, scaleAmp: 0.024, freq: 1.5 },
+            chickenCheese: { bobY: 9, bobX: 6, rotZ: 2.4, scaleAmp: 0.022, freq: 1.3 },
+            chickenHoney: { bobY: 11, bobX: -6, rotZ: 3.0, scaleAmp: 0.025, freq: 1.05 },
+            frenchFries: { bobY: 8, bobX: 3, rotZ: 3.6, scaleAmp: 0.026, freq: 1.55 },
+            wildFries: { bobY: 10, bobX: 4, rotZ: 4.5, scaleAmp: 0.03, freq: 1.75 },
+            cheeseOnionFries: { bobY: 9, bobX: -4, rotZ: 3.0, scaleAmp: 0.024, freq: 1.2 },
+            potatoFries: { bobY: 10, bobX: 5, rotZ: 3.8, scaleAmp: 0.026, freq: 1.45 },
+            badak: { bobY: 11, bobX: 2, rotZ: 2.6, scaleAmp: 0.022, freq: 1.4 },
+            iceLemonTea: { bobY: 10, bobX: 5, rotZ: 3.2, scaleAmp: 0.025, freq: 1.3 },
+            iceCream: { bobY: 12, bobX: -3, rotZ: 2.8, scaleAmp: 0.028, freq: 1.1 }
+        };
+
+        const headerEl = document.getElementById('site-header');
+        const heroSection = document.getElementById('home');
+        const productStage = document.getElementById('product-stage');
+        const productTray = document.getElementById('product-tray');
+        const productImg = document.getElementById('product-model');
+        const heroCenter = document.querySelector('.hero-center');
+        const berriesFG = document.querySelector('.berries-container');
+        const berriesBG = document.querySelector('.berries-container-bg');
+        const leavesBG = document.querySelector('.leaves-container');
+        const allBerries = document.querySelectorAll('.berry');
+        const allLeaves = document.querySelectorAll('.leaf');
+        const navItems = document.querySelectorAll('.nav-item');
+        const prevCardEl = document.getElementById('prev-showcase-card');
+        const prevCardImg = document.getElementById('prev-card-img');
+        const prevCardName = document.getElementById('prev-card-name');
+        const prevCardPrice = document.getElementById('prev-card-price');
+        const nextCardEl = document.getElementById('next-showcase-card');
+        const nextCardImg = document.getElementById('next-card-img');
+        const nextCardName = document.getElementById('next-card-name');
+        const nextCardPrice = document.getElementById('next-card-price');
+        const heroKicker = document.getElementById('hero-kicker');
+        const heroWordTop = document.getElementById('hero-word-top');
+        const heroWordBottom = document.getElementById('hero-word-bottom');
+        const heroDesc = document.getElementById('hero-desc');
+        const sideWordTop = document.getElementById('side-word-top');
+        const sideWordBottom = document.getElementById('side-word-bottom');
+
+        let isSwitching = false;
+        let currentFlavor = 'classicBurger';
+        let switchSpin = 0;
+        let productTiltZ = -4;
+
+        // ==================== 1. TRANSPARENT STUDIO CUTOUT & 4K UPSCALING HELPERS ====================
+        function extractBlackKeyLogo(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.naturalWidth;
+                    canvas.height = img.naturalHeight;
+                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                    ctx.drawImage(img, 0, 0);
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const d = imgData.data;
+                    for (let i = 0; i < d.length; i += 4) {
+                        const r = d[i], g = d[i + 1], b = d[i + 2];
+                        const lum = Math.max(r, g, b);
+                        if (lum < 28) {
+                            d[i + 3] = 0;
+                        } else if (lum < 95) {
+                            const alpha = (lum - 28) / 67;
+                            d[i + 3] = Math.round(alpha * 255);
+                            d[i] = Math.min(255, Math.round(r * 1.15));
+                            d[i + 1] = Math.min(255, Math.round(g * 1.15));
+                        }
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.onerror = () => resolve(src);
+                img.src = src;
+            });
+        }
+
+        function sharpenCanvasImage(canvas, amount = 0.36) {
+            const w = canvas.width;
+            const h = canvas.height;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const srcData = ctx.getImageData(0, 0, w, h);
+            const dstData = ctx.createImageData(w, h);
+            const s = srcData.data;
+            const d = dstData.data;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const idx = (y * w + x) * 4;
+                    d[idx + 3] = s[idx + 3];
+                    if (s[idx + 3] === 0 || x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+                        d[idx] = s[idx];
+                        d[idx + 1] = s[idx + 1];
+                        d[idx + 2] = s[idx + 2];
+                        continue;
+                    }
+                    const up = idx - w * 4;
+                    const dn = idx + w * 4;
+                    const lt = idx - 4;
+                    const rt = idx + 4;
+                    if (s[up + 3] === 0 || s[dn + 3] === 0 || s[lt + 3] === 0 || s[rt + 3] === 0) {
+                        d[idx] = s[idx];
+                        d[idx + 1] = s[idx + 1];
+                        d[idx + 2] = s[idx + 2];
+                        continue;
+                    }
+                    for (let c = 0; c < 3; c++) {
+                        const blurAvg = (s[up + c] + s[dn + c] + s[lt + c] + s[rt + c]) * 0.25;
+                        const val = s[idx + c] + (s[idx + c] - blurAvg) * amount;
+                        d[idx + c] = val < 0 ? 0 : (val > 255 ? 255 : Math.round(val));
+                    }
+                }
+            }
+            ctx.putImageData(dstData, 0, 0);
+        }
+
+        function extractCleanCutout(src, shadowMode = false, upscaleFactor = 1) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    const w = img.naturalWidth;
+                    const h = img.naturalHeight;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                    ctx.drawImage(img, 0, 0);
+
+                    const imageData = ctx.getImageData(0, 0, w, h);
+                    const data = imageData.data;
+                    const total = w * h;
+                    const visited = new Uint8Array(total);
+                    const queue = new Int32Array(total);
+                    let head = 0;
+                    let tail = 0;
+
+                    const isBackdrop = (idx, y) => {
+                        const p = idx * 4;
+                        const r = data[p], g = data[p + 1], b = data[p + 2];
+                        const max = r > g ? (r > b ? r : b) : (g > b ? g : b);
+                        const min = r < g ? (r < b ? r : b) : (g < b ? g : b);
+                        const sat = max - min;
+                        const lum = (r + g + b) / 3;
+                        if (shadowMode === 'botanical') {
+                            return lum > 178 && sat < 36;
+                        }
+                        if (shadowMode === 'bottle') {
+                            return lum > 164 && sat < 30;
+                        }
+                        if (shadowMode === true && y > h * 0.75) {
+                            return lum > 205 && sat < 18;
+                        }
+                        return lum > 224 && sat < 18;
+                    };
+
+                    for (let x = 0; x < w; x++) {
+                        if (isBackdrop(x, 0)) { visited[x] = 1; queue[tail++] = x; }
+                        const bottomIdx = (h - 1) * w + x;
+                        if (!visited[bottomIdx] && isBackdrop(bottomIdx, h - 1)) { visited[bottomIdx] = 1; queue[tail++] = bottomIdx; }
+                    }
+                    for (let y = 1; y < h - 1; y++) {
+                        const leftIdx = y * w;
+                        if (!visited[leftIdx] && isBackdrop(leftIdx, y)) { visited[leftIdx] = 1; queue[tail++] = leftIdx; }
+                        const rightIdx = y * w + (w - 1);
+                        if (!visited[rightIdx] && isBackdrop(rightIdx, y)) { visited[rightIdx] = 1; queue[tail++] = rightIdx; }
+                    }
+
+                    // For botanical roots/stems, also seed interior white pockets trapped inside closed loops
+                    if (shadowMode === 'botanical') {
+                        for (let i = 0; i < total; i++) {
+                            if (visited[i]) continue;
+                            const p = i * 4;
+                            const r = data[p], g = data[p + 1], b = data[p + 2];
+                            const sat = Math.max(r, g, b) - Math.min(r, g, b);
+                            const lum = (r + g + b) / 3;
+                            if (lum > 218 && sat < 26) {
+                                visited[i] = 1;
+                                queue[tail++] = i;
+                            }
+                        }
+                    }
+
+                    while (head < tail) {
+                        const idx = queue[head++];
+                        const x = idx % w;
+                        const y = (idx - x) / w;
+                        if (x > 0 && !visited[idx - 1] && isBackdrop(idx - 1, y)) { visited[idx - 1] = 1; queue[tail++] = idx - 1; }
+                        if (x < w - 1 && !visited[idx + 1] && isBackdrop(idx + 1, y)) { visited[idx + 1] = 1; queue[tail++] = idx + 1; }
+                        if (y > 0 && !visited[idx - w] && isBackdrop(idx - w, y - 1)) { visited[idx - w] = 1; queue[tail++] = idx - w; }
+                        if (y < h - 1 && !visited[idx + w] && isBackdrop(idx + w, y + 1)) { visited[idx + w] = 1; queue[tail++] = idx + w; }
+                    }
+
+                    const fringeMask = shadowMode === 'botanical' ? new Uint8Array(total) : null;
+
+                    for (let i = 0; i < total; i++) {
+                        const p = i * 4;
+                        if (visited[i]) {
+                            data[p + 3] = 0;
+                            continue;
+                        }
+                        const x = i % w;
+                        const y = (i - x) / w;
+                        const touchesBg = (x > 0 && visited[i - 1]) || (x < w - 1 && visited[i + 1]) || (y > 0 && visited[i - w]) || (y < h - 1 && visited[i + w]);
+                        if (touchesBg) {
+                            const r = data[p], g = data[p + 1], b = data[p + 2];
+                            const minCh = Math.min(r, g, b);
+                            const sat = Math.max(r, g, b) - minCh;
+                            const lum = (r + g + b) / 3;
+                            if (shadowMode === 'botanical') {
+                                if (lum > 140 && (sat < 48 || minCh > 122)) {
+                                    const metric = Math.max(lum, minCh + 20);
+                                    const alpha = Math.max(0, Math.min(1, (202 - metric) / 62));
+                                    const denom = Math.max(0.32, alpha);
+                                    for (let c = 0; c < 3; c++) {
+                                        const unmatted = (data[p + c] - 242 * (1 - alpha)) / denom;
+                                        data[p + c] = unmatted < 0 ? 0 : (unmatted > 255 ? 255 : Math.round(unmatted));
+                                    }
+                                    data[p + 3] = Math.round(alpha * 255);
+                                    fringeMask[i] = 1;
+                                }
+                            } else if (lum > 180 && sat < 35) {
+                                const alpha = Math.max(0, Math.min(1, (226 - lum) / 46));
+                                data[p + 3] = Math.round(alpha * 255);
+                            }
+                        }
+                    }
+
+                    // Second pass fringe & color enhancement for crisp botanical leaves and fibrous roots
+                    if (shadowMode === 'botanical') {
+                        for (let i = 0; i < total; i++) {
+                            if (visited[i] || fringeMask[i]) continue;
+                            const x = i % w;
+                            const y = (i - x) / w;
+                            const touchesFringe = (x > 0 && fringeMask[i - 1]) || (x < w - 1 && fringeMask[i + 1]) || (y > 0 && fringeMask[i - w]) || (y < h - 1 && fringeMask[i + w]);
+                            const p = i * 4;
+                            const r = data[p], g = data[p + 1], b = data[p + 2];
+                            const minCh = Math.min(r, g, b);
+                            const sat = Math.max(r, g, b) - minCh;
+                            const lum = (r + g + b) / 3;
+
+                            if (touchesFringe && lum > 162 && (sat < 42 || minCh > 136)) {
+                                const alpha = Math.max(0, Math.min(1, (206 - lum) / 46));
+                                const denom = Math.max(0.35, alpha);
+                                for (let c = 0; c < 3; c++) {
+                                    const unmatted = (data[p + c] - 240 * (1 - alpha)) / denom;
+                                    data[p + c] = unmatted < 0 ? 0 : (unmatted > 255 ? 255 : Math.round(unmatted));
+                                }
+                                data[p + 3] = Math.round(alpha * 255);
+                            } else if (data[p + 3] > 24) {
+                                // Gentle botanical clarity & color richness lift
+                                const avg = (r + g + b) / 3;
+                                for (let c = 0; c < 3; c++) {
+                                    let val = avg + (data[p + c] - avg) * 1.14;
+                                    val = (val - 128) * 1.07 + 128;
+                                    data[p + c] = val < 0 ? 0 : (val > 255 ? 255 : Math.round(val));
+                                }
+                            }
+                        }
+                    }
+
+                    ctx.putImageData(imageData, 0, 0);
+
+                    if (shadowMode === 'botanical') {
+                        sharpenCanvasImage(canvas, 0.24);
+                    }
+
+                    if (upscaleFactor > 1) {
+                        const upW = Math.round(w * upscaleFactor);
+                        const upH = Math.round(h * upscaleFactor);
+                        const hiCanvas = document.createElement('canvas');
+                        hiCanvas.width = upW;
+                        hiCanvas.height = upH;
+                        const hiCtx = hiCanvas.getContext('2d', { willReadFrequently: true });
+                        hiCtx.imageSmoothingEnabled = true;
+                        hiCtx.imageSmoothingQuality = 'high';
+                        hiCtx.drawImage(canvas, 0, 0, upW, upH);
+                        sharpenCanvasImage(hiCanvas, 0.42);
+                        resolve(hiCanvas.toDataURL('image/png'));
+                        return;
+                    }
+
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.onerror = () => resolve(src);
+                img.src = src;
+            });
+        }
+
+        function createParticleDataUrl(type) {
+            const c = document.createElement('canvas');
+            c.width = 128;
+            c.height = 128;
+            const ctx = c.getContext('2d');
+            if (type === 'fizz') {
+                const grad = ctx.createRadialGradient(48, 46, 6, 64, 64, 56);
+                grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+                grad.addColorStop(0.35, 'rgba(254, 240, 138, 0.65)');
+                grad.addColorStop(0.7, 'rgba(253, 224, 71, 0.25)');
+                grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(64, 64, 56, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(64, 64, 48, 0, Math.PI * 2);
+                ctx.stroke();
+            } else {
+                const grad = ctx.createRadialGradient(54, 50, 4, 64, 64, 58);
+                grad.addColorStop(0, 'rgba(254, 249, 195, 0.96)');
+                grad.addColorStop(0.28, 'rgba(250, 204, 21, 0.68)');
+                grad.addColorStop(0.62, 'rgba(234, 179, 8, 0.24)');
+                grad.addColorStop(1, 'rgba(234, 179, 8, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(64, 64, 60, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            return c.toDataURL('image/png');
+        }
+
+        const EMBER_URL = createParticleDataUrl('ember');
+        const CITRUS_FIZZ_URL = createParticleDataUrl('fizz');
+
+        async function initAssets() {
+            const [
+                logoUrl, tray, classicBurger, classicCheese, doubleCheese, doubleDouble, smash, frenchBurger, twobyone,
+                chickenCheese, chickenHoney, frenchFries, wildFries, cheeseOnionFries, potatoFries, badak, iceLemonTea, iceCream,
+                tomato, pickle, lettuce, fry, potato, patty, sauceRed, sauceYellow, paper, lemon, ice, mint, sarsaparilla, chocolate, cherry
+            ] = await Promise.all([
+                extractBlackKeyLogo(RAW_ASSETS.logo),
+                extractCleanCutout(RAW_ASSETS.tray, true, 1),
+                extractCleanCutout(RAW_ASSETS.classicBurger, false, 1),
+                extractCleanCutout(RAW_ASSETS.classicCheese, false, 1),
+                extractCleanCutout(RAW_ASSETS.doubleCheese, false, 1),
+                extractCleanCutout(RAW_ASSETS.doubleDouble, false, 1),
+                extractCleanCutout(RAW_ASSETS.smash, false, 1),
+                extractCleanCutout(RAW_ASSETS.frenchBurger, false, 1),
+                extractCleanCutout(RAW_ASSETS.twobyone, false, 1),
+                extractCleanCutout(RAW_ASSETS.chickenCheese, false, 1),
+                extractCleanCutout(RAW_ASSETS.chickenHoney, false, 1),
+                extractCleanCutout(RAW_ASSETS.frenchFries, false, 1),
+                extractCleanCutout(RAW_ASSETS.wildFries, false, 1),
+                extractCleanCutout(RAW_ASSETS.cheeseOnionFries, false, 1),
+                extractCleanCutout(RAW_ASSETS.potatoFries, false, 1),
+                extractCleanCutout(RAW_ASSETS.badak, false, 1),
+                extractCleanCutout(RAW_ASSETS.iceLemonTea, false, 1),
+                extractCleanCutout(RAW_ASSETS.iceCream, false, 1),
+                extractCleanCutout(RAW_ASSETS.tomato, false, 1),
+                extractCleanCutout(RAW_ASSETS.pickle, false, 1),
+                extractCleanCutout(RAW_ASSETS.lettuce, false, 1),
+                extractCleanCutout(RAW_ASSETS.fry, false, 1),
+                extractCleanCutout(RAW_ASSETS.potato, false, 1),
+                extractCleanCutout(RAW_ASSETS.patty, false, 1),
+                extractCleanCutout(RAW_ASSETS.sauceRed, 'bottle', 3),
+                extractCleanCutout(RAW_ASSETS.sauceYellow, 'bottle', 3),
+                extractCleanCutout(RAW_ASSETS.paper, false, 1),
+                extractCleanCutout(RAW_ASSETS.lemon, false, 1),
+                extractCleanCutout(RAW_ASSETS.ice, false, 1),
+                extractCleanCutout(RAW_ASSETS.mint, false, 1),
+                extractCleanCutout(RAW_ASSETS.sarsaparilla, 'botanical', 1),
+                extractCleanCutout(RAW_ASSETS.chocolate, false, 1),
+                extractCleanCutout(RAW_ASSETS.cherry, false, 1)
+            ]);
+
+            document.getElementById('header-logo').src = logoUrl;
+            document.getElementById('footer-logo').src = logoUrl;
+
+            Object.assign(CUTOUTS, {
+                tray, classicBurger, classicCheese, doubleCheese, doubleDouble, smash, frenchBurger, twobyone,
+                chickenCheese, chickenHoney, frenchFries, wildFries, cheeseOnionFries, potatoFries, badak, iceLemonTea, iceCream,
+                tomato, pickle, lettuce, fry, potato, patty, sauceRed, sauceYellow, paper, lemon, ice, mint, sarsaparilla, chocolate, cherry
+            });
+
+            productTray.src = CUTOUTS.tray;
+            productImg.src = CUTOUTS[currentFlavor] || RAW_ASSETS[currentFlavor];
+
+            document.querySelectorAll('[data-card-img]').forEach(img => {
+                const key = img.getAttribute('data-card-img');
+                img.src = CUTOUTS[key] || RAW_ASSETS[key];
+                img.classList.add('ready');
+            });
+
+            document.querySelectorAll('[data-menu-img]').forEach(img => {
+                const key = img.getAttribute('data-menu-img');
+                img.src = CUTOUTS[key] || RAW_ASSETS[key];
+                img.classList.add('ready');
+            });
+
+            updateMenuSelectionState(currentFlavor);
+
+            const initialCfg = FLAVORS[currentFlavor];
+            allBerries.forEach((b, i) => {
+                const key = initialCfg.floating[i % initialCfg.floating.length];
+                b.src = CUTOUTS[key] || RAW_ASSETS[key];
+            });
+            allLeaves.forEach((l, i) => {
+                const key = initialCfg.drifters[i % initialCfg.drifters.length];
+                l.src = CUTOUTS[key] || RAW_ASSETS[key];
+            });
+
+            heroCenter.classList.add('ready');
+            berriesFG.classList.add('ready');
+            berriesBG.classList.add('ready');
+            leavesBG.classList.add('ready');
+        }
+        initAssets();
+
+        // ==================== 2. SYMMETRIC SHOWCASE SELECTION (LEFT PREVIOUS · RIGHT NEXT) ====================
+        function updateMenuSelectionState(activeFlavor) {
+            const idx = FLAVOR_ORDER.indexOf(activeFlavor);
+            const len = FLAVOR_ORDER.length;
+            const prevFlavor = FLAVOR_ORDER[(idx - 1 + len) % len];
+            const nextFlavor = FLAVOR_ORDER[(idx + 1) % len];
+            const prevMeta = FLAVOR_CARDS_META[prevFlavor];
+            const nextMeta = FLAVOR_CARDS_META[nextFlavor];
+
+            prevCardEl.dataset.flavor = prevFlavor;
+            prevCardEl.setAttribute('aria-label', `Select previous: ${prevMeta.name}`);
+            prevCardName.textContent = prevMeta.name;
+            prevCardPrice.textContent = prevMeta.price;
+            if (CUTOUTS[prevFlavor]) {
+                prevCardImg.src = CUTOUTS[prevFlavor];
+                prevCardImg.alt = FLAVORS[prevFlavor].alt;
+                prevCardImg.classList.add('ready');
+            }
+
+            nextCardEl.dataset.flavor = nextFlavor;
+            nextCardEl.setAttribute('aria-label', `Select next: ${nextMeta.name}`);
+            nextCardName.textContent = nextMeta.name;
+            nextCardPrice.textContent = nextMeta.price;
+            if (CUTOUTS[nextFlavor]) {
+                nextCardImg.src = CUTOUTS[nextFlavor];
+                nextCardImg.alt = FLAVORS[nextFlavor].alt;
+                nextCardImg.classList.add('ready');
+            }
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                scrollToSection(item.dataset.section);
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navItems.forEach(n => n.classList.toggle('active', n.dataset.section === id));
+                }
+            });
+        }, { threshold: 0.35 });
+
+        ['home', 'menu', 'craft', 'location', 'reviews'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) observer.observe(el);
+        });
+
+        // Curved Concave Panoramic Swipe Menu Carousel + Category Filters
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const allMenuCards = Array.from(document.querySelectorAll('.menu-card'));
+        const menuRibbonStage = document.getElementById('menu-ribbon-stage');
+        const menuPrevBtn = document.getElementById('menu-prev-btn');
+        const menuNextBtn = document.getElementById('menu-next-btn');
+        const menuCounterEl = document.getElementById('menu-carousel-counter');
+
+        const menuCardMeta = allMenuCards.map((el) => ({
+            el,
+            inner: el.querySelector('.menu-card-inner'),
+            name: el.querySelector('.menu-name')?.textContent?.trim() || '',
+            visible: true,
+            center: false,
+            z: -1
+        }));
+
+        let visibleMenuMeta = menuCardMeta.slice();
+        let cachedStageW = 1000;
+        let cachedCardW = 320;
+        let menuScrollPos = 0;
+        let menuTargetPos = 0;
+        let menuPrevPos = 0;
+        let menuDragTwist = 0;
+        let menuDragTwistVel = 0;
+        let menuScrollArcBoost = 0;
+        let menuIsDragging = false;
+        let menuDragStartX = 0;
+        let menuDragStartPos = 0;
+        let menuLastDragX = 0;
+        let menuLastDragTime = 0;
+        let menuThrowVel = 0;
+        let menuDragMoved = false;
+        let menuLastSnapIndex = -1;
+
+        function refreshMenuMetrics() {
+            if (!menuRibbonStage) return;
+            cachedStageW = menuRibbonStage.clientWidth || window.innerWidth || 1000;
+            const first = visibleMenuMeta[0];
+            cachedCardW = (first && first.el.offsetWidth) ? first.el.offsetWidth : Math.min(350, cachedStageW * 0.3);
+        }
+
+        function getCircularOffset(idx, pos, len) {
+            if (len < 3) return idx - pos;
+            let diff = ((idx - pos) % len + len) % len;
+            if (diff > len / 2) diff -= len;
+            return diff;
+        }
+
+        function updateMenuCounter() {
+            const len = visibleMenuMeta.length;
+            if (!len) return;
+            const snapped = len >= 3
+                ? ((Math.round(menuTargetPos) % len) + len) % len
+                : Math.max(0, Math.min(len - 1, Math.round(menuTargetPos)));
+            if (snapped === menuLastSnapIndex && menuCounterEl.dataset.len === String(len)) return;
+            menuLastSnapIndex = snapped;
+            menuCounterEl.dataset.len = String(len);
+            const meta = visibleMenuMeta[snapped];
+            const num = String(snapped + 1).padStart(2, '0');
+            const tot = String(len).padStart(2, '0');
+            menuCounterEl.textContent = `${num} / ${tot} · ${meta.name.toUpperCase()}`;
+
+            const disableNav = len <= 1;
+            menuPrevBtn.disabled = disableNav;
+            menuNextBtn.disabled = disableNav;
+        }
+
+        function layoutMenuRibbon() {
+            const len = visibleMenuMeta.length;
+            if (!len || !menuRibbonStage) return;
+            const stageW = cachedStageW;
+            const cardW = cachedCardW;
+            const gap = 8;
+            const stepW = cardW + gap;
+            const maxVisibleOffset = Math.ceil((stageW * 0.5) / stepW) + 1.35;
+            const twist = Math.max(-1.05, Math.min(1.05, menuDragTwist + menuScrollArcBoost * 6));
+            const absTwist = Math.abs(twist);
+            const innerShiftX = (-twist * 10).toFixed(2);
+            const innerCounterSkew = (-twist * 1.8).toFixed(2);
+
+            for (let idx = 0; idx < len; idx++) {
+                const m = visibleMenuMeta[idx];
+                const offset = getCircularOffset(idx, menuScrollPos, len);
+                const absOff = Math.abs(offset);
+
+                if (absOff > maxVisibleOffset) {
+                    if (m.visible) {
+                        m.el.style.visibility = 'hidden';
+                        m.el.style.pointerEvents = 'none';
+                        m.visible = false;
+                    }
+                    if (m.center) {
+                        m.el.classList.remove('is-center');
+                        m.center = false;
+                    }
+                    continue;
+                }
+
+                if (!m.visible) {
+                    m.el.style.visibility = 'visible';
+                    m.el.style.pointerEvents = 'auto';
+                    m.visible = true;
+                }
+
+                // Pure GPU compositor matrix transforms (no layout/paint invalidation)
+                const sign = offset < 0 ? -1 : 1;
+                const scale = 1 + Math.min(0.24, Math.pow(absOff, 1.35) * 0.085);
+                const rotY = Math.max(-28, Math.min(28, offset * -13.0 - twist * 13.5));
+                const rotX = Math.max(-12, Math.min(12, offset * twist * 9 + absTwist * 5.5));
+                const skewY = Math.max(-9, Math.min(9, twist * 6.2 + offset * -1.5));
+                const rotZ = Math.max(-5, Math.min(5, twist * 2.8 - offset * 0.6));
+                const extraSpread = sign * Math.pow(absOff, 1.55) * 14;
+                const xPx = offset * stepW + extraSpread;
+                const zPx = Math.min(90, Math.pow(absOff, 1.4) * 26);
+
+                const nextZ = Math.round(30 - absOff * 4);
+                if (m.z !== nextZ) {
+                    m.el.style.zIndex = String(nextZ);
+                    m.z = nextZ;
+                }
+
+                const isCenter = absOff < 0.45;
+                if (m.center !== isCenter) {
+                    m.el.classList.toggle('is-center', isCenter);
+                    m.center = isCenter;
+                }
+
+                m.el.style.transform = `translate3d(calc(-50% + ${xPx.toFixed(1)}px), 0px, ${zPx.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) skewY(${skewY.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
+
+                if (m.inner) {
+                    m.inner.style.transform = `translate3d(${innerShiftX}px, 0px, 16px) skewY(${innerCounterSkew}deg)`;
+                }
+            }
+        }
+
+        function stepMenuCarousel(dir) {
+            const len = visibleMenuMeta.length;
+            if (len <= 1) return;
+            if (len < 3) {
+                menuTargetPos = Math.max(0, Math.min(len - 1, Math.round(menuTargetPos) + dir));
+            } else {
+                menuTargetPos = Math.round(menuTargetPos) + dir;
+            }
+            updateMenuCounter();
+        }
+
+        if (menuPrevBtn) menuPrevBtn.addEventListener('click', () => stepMenuCarousel(-1));
+        if (menuNextBtn) menuNextBtn.addEventListener('click', () => stepMenuCarousel(1));
+
+        if (menuRibbonStage) {
+            menuRibbonStage.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button')) return;
+                menuIsDragging = true;
+                menuDragMoved = false;
+                menuDragStartX = e.clientX;
+                menuLastDragX = e.clientX;
+                menuLastDragTime = performance.now();
+                menuThrowVel = 0;
+                menuDragStartPos = menuScrollPos;
+                menuRibbonStage.classList.add('is-dragging');
+                menuRibbonStage.setPointerCapture(e.pointerId);
+            });
+
+            menuRibbonStage.addEventListener('pointermove', (e) => {
+                if (!menuIsDragging) return;
+                const nowT = performance.now();
+                const dtMs = Math.max(4, nowT - menuLastDragTime);
+                const stepDx = e.clientX - menuLastDragX;
+                const instThrow = -(stepDx / Math.max(180, cachedCardW)) / dtMs;
+                menuThrowVel = menuThrowVel * 0.55 + instThrow * 0.45;
+                menuLastDragX = e.clientX;
+                menuLastDragTime = nowT;
+
+                const dx = e.clientX - menuDragStartX;
+                if (Math.abs(dx) > 6) menuDragMoved = true;
+                const len = visibleMenuMeta.length;
+                let nextPos = menuDragStartPos - dx / Math.max(180, cachedCardW);
+                if (len < 3) {
+                    nextPos = Math.max(-0.25, Math.min(len - 0.75, nextPos));
+                }
+                menuScrollPos = nextPos;
+                menuTargetPos = nextPos;
+                updateMenuCounter();
+            });
+
+            function endMenuDrag(e) {
+                if (!menuIsDragging) return;
+                menuIsDragging = false;
+                menuRibbonStage.classList.remove('is-dragging');
+                if (e && menuRibbonStage.hasPointerCapture && menuRibbonStage.hasPointerCapture(e.pointerId)) {
+                    try { menuRibbonStage.releasePointerCapture(e.pointerId); } catch (_) {}
+                }
+                const stale = (performance.now() - menuLastDragTime) > 90;
+                const flickThrow = stale ? 0 : Math.max(-3.2, Math.min(3.2, menuThrowVel * 135));
+                const projected = menuScrollPos + flickThrow;
+                const len = visibleMenuMeta.length;
+                if (len < 3) {
+                    menuTargetPos = Math.max(0, Math.min(len - 1, Math.round(projected)));
+                } else {
+                    menuTargetPos = Math.round(projected);
+                }
+                menuThrowVel = 0;
+                updateMenuCounter();
+            }
+
+            menuRibbonStage.addEventListener('pointerup', endMenuDrag);
+            menuRibbonStage.addEventListener('pointercancel', endMenuDrag);
+
+            // Smooth horizontal trackpad / wheel glide
+            let wheelAccum = 0;
+            let wheelTimer = null;
+            menuRibbonStage.addEventListener('wheel', (e) => {
+                const absX = Math.abs(e.deltaX);
+                const absY = Math.abs(e.deltaY);
+                if (absX > absY && absX > 2) {
+                    e.preventDefault();
+                    wheelAccum += e.deltaX;
+                    if (Math.abs(wheelAccum) > 42) {
+                        stepMenuCarousel(wheelAccum > 0 ? 1 : -1);
+                        wheelAccum = 0;
+                    }
+                    clearTimeout(wheelTimer);
+                    wheelTimer = setTimeout(() => { wheelAccum = 0; }, 140);
+                }
+            }, { passive: false });
+        }
+
+        // Click any visible side card to glide it to the center
+        allMenuCards.forEach((card) => {
+            card.addEventListener('click', (e) => {
+                if (menuDragMoved || e.target.closest('[data-switch-hero]')) return;
+                const len = visibleMenuMeta.length;
+                const idx = visibleMenuMeta.findIndex(m => m.el === card);
+                if (idx === -1) return;
+                const offset = getCircularOffset(idx, menuTargetPos, len);
+                if (Math.abs(offset) > 0.35) {
+                    menuTargetPos += offset;
+                    updateMenuCounter();
+                }
+            });
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                visibleMenuMeta = [];
+                menuCardMeta.forEach(m => {
+                    const hide = filter !== 'all' && m.el.dataset.cat !== filter;
+                    m.el.classList.toggle('is-hidden', hide);
+                    if (!hide) {
+                        m.el.style.visibility = 'visible';
+                        m.visible = true;
+                        m.z = -1;
+                        visibleMenuMeta.push(m);
+                    }
+                });
+                menuScrollPos = 0;
+                menuTargetPos = 0;
+                menuPrevPos = 0;
+                menuDragTwist = 0;
+                menuDragTwistVel = 0;
+                menuLastSnapIndex = -1;
+                refreshMenuMetrics();
+                updateMenuCounter();
+                layoutMenuRibbon();
+            });
+        });
+
+        if (window.ResizeObserver && menuRibbonStage) {
+            new ResizeObserver(() => {
+                refreshMenuMetrics();
+                layoutMenuRibbon();
+            }).observe(menuRibbonStage);
+        } else {
+            window.addEventListener('resize', () => {
+                refreshMenuMetrics();
+                layoutMenuRibbon();
+            }, { passive: true });
+        }
+        refreshMenuMetrics();
+        updateMenuCounter();
+        layoutMenuRibbon();
+
+        document.querySelectorAll('[data-switch-hero]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetFlavor = btn.dataset.switchHero;
+                scrollToSection('home');
+                setTimeout(() => selectFlavor(targetFlavor), 280);
+            });
+        });
+
+        function selectFlavor(flavor) {
+            if (isSwitching || flavor === currentFlavor || !FLAVORS[flavor]) return;
+            updateMenuSelectionState(flavor);
+            switchFlavor(flavor);
+        }
+
+        function cycleFlavor(dir) {
+            const idx = FLAVOR_ORDER.indexOf(currentFlavor);
+            const nextIdx = (idx + dir + FLAVOR_ORDER.length) % FLAVOR_ORDER.length;
+            selectFlavor(FLAVOR_ORDER[nextIdx]);
+        }
+
+        [prevCardEl, nextCardEl].forEach(el => {
+            el.addEventListener('click', () => {
+                const flavor = el.dataset.flavor;
+                if (flavor) selectFlavor(flavor);
+            });
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const flavor = el.dataset.flavor;
+                    if (flavor) selectFlavor(flavor);
+                }
+            });
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (window.scrollY > heroSection.offsetHeight * 0.7) {
+                if (e.key === 'ArrowLeft') stepMenuCarousel(-1);
+                if (e.key === 'ArrowRight') stepMenuCarousel(1);
+                return;
+            }
+            if (e.key === 'ArrowLeft') cycleFlavor(-1);
+            if (e.key === 'ArrowRight') cycleFlavor(1);
+        });
+
+        // ==================== 3. CHOREOGRAPHED 720 SPIN & INGREDIENT SWAP ====================
+        function switchFlavor(flavor) {
+            if (isSwitching) return;
+            isSwitching = true;
+            currentFlavor = flavor;
+
+            const cfg = FLAVORS[flavor];
+            const body = document.body;
+            const berries = document.querySelectorAll('.berry');
+
+            // 1. Background Color Morph (matches selected burger or drink color)
+            gsap.to(body, {
+                '--bg-inner': cfg.colors.inner,
+                '--bg-mid': cfg.colors.mid,
+                '--bg-outer': cfg.colors.outer,
+                duration: 1.5,
+                ease: 'power2.inOut'
+            });
+
+            // Ambient stage depth vignette keeps the food tray crisp over the flowing wave backdrop
+            heroCenter.style.background = 'radial-gradient(circle at 50% 56%, rgba(0, 0, 0, 0.22) 0%, transparent 56%)';
+
+            // 2. Original 720deg Spin + Motion Blur & Swap Above Serving Tray
+            const spinObj = { val: 0, blur: 0 };
+            gsap.to(spinObj, {
+                val: 360,
+                blur: 14,
+                duration: 0.6,
+                ease: 'power2.in',
+                onUpdate: () => {
+                    switchSpin = spinObj.val;
+                    productImg.style.filter = spinObj.blur > 0.1 ? `blur(${spinObj.blur.toFixed(1)}px)` : 'none';
+                },
+                onComplete: () => {
+                    productImg.src = CUTOUTS[cfg.key] || RAW_ASSETS[cfg.key];
+                    productImg.alt = cfg.alt;
+                    productTiltZ = (cfg.isDrink || cfg.upright) ? -1.5 : -4;
+                    if (heroKicker && FLAVOR_CARDS_META[cfg.key]) {
+                        heroKicker.textContent = `Centre Point Medan · ${FLAVOR_CARDS_META[cfg.key].price}`;
+                    }
+                    heroWordTop.textContent = cfg.wordTop;
+                    heroWordBottom.textContent = cfg.wordBottom;
+                    heroDesc.innerHTML = cfg.desc;
+                    sideWordTop.textContent = cfg.sideTop;
+                    sideWordBottom.textContent = cfg.sideBottom;
+
+                    gsap.to(spinObj, {
+                        val: 720,
+                        blur: 0,
+                        duration: 1.5,
+                        ease: 'back.out(0.7)',
+                        onUpdate: () => {
+                            switchSpin = spinObj.val;
+                            const blurVal = spinObj.blur > 0.1 ? `blur(${spinObj.blur.toFixed(1)}px)` : 'none';
+                            productImg.style.filter = blurVal;
+                        },
+                        onComplete: () => {
+                            switchSpin = 0;
+                            productImg.style.filter = 'none';
+                        }
+                    });
+                }
+            });
+
+            // 3. Floating Ingredients Implode -> Swap Mixed Set (lemon/ice/mint for drinks!) -> Explode
+            let completedBerries = 0;
+
+            berries.forEach((berry, i) => {
+                const bW = berry.offsetWidth / 2;
+                const bH = berry.offsetHeight / 2;
+                const centerX = (heroSection.clientWidth / 2 - berry.offsetLeft - bW);
+                const centerY = (heroSection.clientHeight / 2 - berry.offsetTop - bH);
+                const startAngle = parseFloat(berry.dataset.angle) || 0;
+                const currentBaseX = parseFloat(berry.dataset.baseX) || 0;
+                const currentBaseY = parseFloat(berry.dataset.baseY) || 0;
+                const targetKey = cfg.floating[i % cfg.floating.length];
+                const restOpacity = BERRY_OPACITIES[i] ?? 1;
+
+                const nextBaseX = (Math.random() - 0.5) * 140;
+                const nextBaseY = (Math.random() - 0.5) * 120;
+
+                gsap.set(berry, {
+                    rotation: startAngle,
+                    x: currentBaseX,
+                    y: currentBaseY
+                });
+
+                const berryTl = gsap.timeline();
+                berryTl.to(berry, {
+                    x: centerX,
+                    y: centerY,
+                    rotation: startAngle + 45,
+                    scale: 0.1,
+                    opacity: 0,
+                    duration: 0.5,
+                    ease: 'power2.in',
+                    onComplete: () => {
+                        berry.src = CUTOUTS[targetKey] || RAW_ASSETS[targetKey];
+                        berriesFG.style.zIndex = 10;
+                    }
+                })
+                .to(berry, {
+                    duration: 0.25
+                })
+                .to(berry, {
+                    onStart: () => {
+                        berriesFG.style.zIndex = 40;
+                    },
+                    x: nextBaseX,
+                    y: nextBaseY,
+                    rotation: startAngle + 90,
+                    scale: 1,
+                    opacity: restOpacity,
+                    duration: 0.9,
+                    ease: 'back.out(1.5)',
+                    onComplete: () => {
+                        berry.dataset.angle = startAngle + 90;
+                        berry.dataset.baseX = nextBaseX;
+                        berry.dataset.baseY = nextBaseY;
+                        berry.dataset.rx = 0;
+                        berry.dataset.ry = 0;
+                        completedBerries++;
+                        if (completedBerries === berries.length) {
+                            isSwitching = false;
+                        }
+                    }
+                });
+            });
+
+            // 4. Background Drifters (lettuce/paper/potato/fry/mint/lemon/ice) Swap Smoothly
+            allLeaves.forEach((leaf, i) => {
+                const targetDrifterKey = cfg.drifters[i % cfg.drifters.length];
+                const restOpacity = LEAF_OPACITIES[i] ?? 0.85;
+                const scaleProxy = { val: parseFloat(leaf.dataset.scale) || 1 };
+
+                const leafTl = gsap.timeline();
+                leafTl.to(leaf, {
+                    opacity: 0,
+                    duration: 0.4,
+                    ease: 'power2.in'
+                }, 0)
+                .to(scaleProxy, {
+                    val: 0.45,
+                    duration: 0.4,
+                    ease: 'power2.in',
+                    onUpdate: () => { leaf.dataset.scale = scaleProxy.val; },
+                    onComplete: () => {
+                        leaf.src = CUTOUTS[targetDrifterKey] || RAW_ASSETS[targetDrifterKey];
+                    }
+                }, 0)
+                .to(leaf, {
+                    opacity: restOpacity,
+                    duration: 0.85,
+                    delay: 0.2,
+                    ease: 'power2.out'
+                })
+                .to(scaleProxy, {
+                    val: 1,
+                    duration: 0.85,
+                    delay: 0.2,
+                    ease: 'back.out(1.4)',
+                    onUpdate: () => { leaf.dataset.scale = scaleProxy.val; }
+                }, '<');
+            });
+        }
+
+        // ==================== 4. ORIGINAL 60/120FPS ANIMATION LOOP ====================
+        allBerries.forEach(b => {
+            b.dataset.rx = 0;
+            b.dataset.ry = 0;
+            b.dataset.angle = Math.random() * 360;
+            b.dataset.baseX = 0;
+            b.dataset.baseY = 0;
+        });
+        allLeaves.forEach(l => {
+            l.dataset.scale = 1;
+        });
+
+        const mouse = { x: 0, y: 0, px: window.innerWidth / 2, py: window.innerHeight / 2 };
+        const currentMouse = { x: 0, y: 0 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = (e.clientX / window.innerWidth) - 0.5;
+            mouse.y = (e.clientY / window.innerHeight) - 0.5;
+            mouse.px = e.clientX;
+            mouse.py = e.clientY;
+        }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+            headerEl.classList.toggle('scrolled', window.scrollY > 40);
+        }, { passive: true });
+
+        let lastFrameTime = performance.now();
+
+        function animate(now) {
+            const dt = Math.min((now - lastFrameTime) / 16.6667, 3);
+            lastFrameTime = now;
+            const time = now * 0.001;
+
+            const lerp05 = 1 - Math.pow(1 - 0.05, dt);
+            const lerp10 = 1 - Math.pow(1 - 0.1, dt);
+
+            currentMouse.x += (mouse.x - currentMouse.x) * lerp05;
+            currentMouse.y += (mouse.y - currentMouse.y) * lerp05;
+
+            const heroH = heroSection.offsetHeight || 760;
+
+            // Only update heavy Hero 3D & orbiting ingredients when Hero is near viewport
+            if (window.scrollY < heroH * 1.15) {
+                const stageRotY = currentMouse.x * 26;
+                const stageRotX = -currentMouse.y * 16;
+                const stageRotZ = currentMouse.x * 3;
+                const mot = FLAVOR_MOTION[currentFlavor] || FLAVOR_MOTION.classicBurger;
+                const mPhase = time * mot.freq;
+                const mY = isSwitching ? 0 : Math.sin(mPhase) * mot.bobY;
+                const mX = isSwitching ? 0 : Math.cos(mPhase * 0.72) * mot.bobX;
+                const mRot = isSwitching ? 0 : Math.sin(mPhase * 0.85) * mot.rotZ;
+                const mScale = isSwitching ? 1 : 1 + Math.sin(mPhase * 1.4) * mot.scaleAmp;
+
+                productStage.style.transform = `translate(-50%, -50%) perspective(1400px) rotateY(${stageRotY}deg) rotateX(${stageRotX}deg) rotateZ(${stageRotZ}deg)`;
+                productImg.style.transform = `translate3d(${mX.toFixed(2)}px, ${mY.toFixed(2)}px, 0) translate(-50%, -50%) translateZ(26px) rotateY(${switchSpin}deg) rotateZ(${(productTiltZ + mRot).toFixed(2)}deg) scale(${mScale.toFixed(4)})`;
+
+                berriesFG.style.transform = `translate3d(${currentMouse.x * 55}px, ${currentMouse.y * 55}px, 0)`;
+                berriesBG.style.transform = `translate3d(${currentMouse.x * -30}px, ${currentMouse.y * -30}px, 0)`;
+                leavesBG.style.transform = `translate3d(${currentMouse.x * -15}px, ${currentMouse.y * -15}px, 0)`;
+
+                if (!isSwitching) {
+                    allBerries.forEach((berry, i) => {
+                        const berryRect = berry.getBoundingClientRect();
+                        const berryX = berryRect.left + berryRect.width / 2;
+                        const berryY = berryRect.top + berryRect.height / 2;
+
+                        const diffX = mouse.px - berryX;
+                        const diffY = mouse.py - berryY;
+                        const distance = Math.sqrt(diffX * diffX + diffY * diffY) || 1;
+
+                        let targetRx = 0, targetRy = 0, speedMult = 1;
+                        if (distance < 400) {
+                            const force = (400 - distance) / 400;
+                            targetRx = (diffX / distance) * force * -80;
+                            targetRy = (diffY / distance) * force * -80;
+                            speedMult = 1 + force * 5;
+                        }
+
+                        let rx = parseFloat(berry.dataset.rx) || 0;
+                        let ry = parseFloat(berry.dataset.ry) || 0;
+                        let angle = parseFloat(berry.dataset.angle) || 0;
+                        const baseX = parseFloat(berry.dataset.baseX) || 0;
+                        const baseY = parseFloat(berry.dataset.baseY) || 0;
+
+                        rx += (targetRx - rx) * lerp10;
+                        ry += (targetRy - ry) * lerp10;
+                        angle += 0.2 * speedMult * dt;
+
+                        berry.dataset.rx = rx;
+                        berry.dataset.ry = ry;
+                        berry.dataset.angle = angle;
+
+                        const dur = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10][i % 9];
+                        const phase = (time + i * 0.7) * (Math.PI * 2 / dur);
+                        const floatY = Math.sin(phase) * 15;
+                        const floatAngle = Math.cos(phase) * 6;
+
+                        berry.style.transform = `translate3d(${rx + baseX}px, ${ry + baseY + floatY}px, 0) rotate(${angle + floatAngle}deg)`;
+                    });
+                }
+
+                allLeaves.forEach((leaf, i) => {
+                    const dur = 10 + i * 2;
+                    const phase = (time + i * 1.2) * (Math.PI * 2 / dur);
+                    const floatY = Math.sin(phase) * 20;
+                    const floatX = Math.cos(phase * 0.5) * 15;
+                    const floatAngle = Math.sin(phase * 0.3) * 15;
+                    const scale = parseFloat(leaf.dataset.scale) || 1;
+                    leaf.style.transform = `translate3d(${floatX}px, ${floatY}px, 0) rotate(${floatAngle}deg) scale(${scale})`;
+                });
+            }
+
+            // Curved concave menu ribbon spring glide + top/bottom elastic twist physics
+            const instVel = menuScrollPos - menuPrevPos;
+            menuPrevPos = menuScrollPos;
+            const targetTwist = Math.max(-1.05, Math.min(1.05, instVel * 8.0));
+            const springStiff = 0.24 * dt;
+            const springDamp = Math.pow(0.75, dt);
+            menuDragTwistVel = (menuDragTwistVel + (targetTwist - menuDragTwist) * springStiff) * springDamp;
+            menuDragTwist += menuDragTwistVel * dt;
+
+            const movingRibbon = menuIsDragging
+                || Math.abs(menuTargetPos - menuScrollPos) > 0.0005
+                || Math.abs(menuDragTwist) > 0.002
+                || Math.abs(menuDragTwistVel) > 0.002;
+
+            if (movingRibbon) {
+                if (!menuIsDragging) {
+                    const lerp16 = 1 - Math.pow(1 - 0.16, dt);
+                    menuScrollPos += (menuTargetPos - menuScrollPos) * lerp16;
+                    if (Math.abs(menuTargetPos - menuScrollPos) <= 0.0005) {
+                        menuScrollPos = menuTargetPos;
+                    }
+                }
+                layoutMenuRibbon();
+            }
+
+            requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+
+        // ==================== 5. SCROLLING ANIMATIONS (GSAP SCROLLTRIGGER) ====================
+        function initScrollAnimations() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (!window.gsap || !window.ScrollTrigger) return;
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero parallax drift as visitor scrolls down
+            gsap.to('.hero-left', {
+                y: -48,
+                opacity: 0.25,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#home',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 0.7
+                }
+            });
+
+            gsap.to('.hero-right', {
+                y: -36,
+                opacity: 0.2,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#home',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 0.7
+                }
+            });
+
+            gsap.to('#scroll-cue', {
+                opacity: 0,
+                y: 16,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#home',
+                    start: '10% top',
+                    end: '42% top',
+                    scrub: true
+                }
+            });
+
+            // Staggered editorial headers across sections
+            document.querySelectorAll('.section-header').forEach((header) => {
+                gsap.from(header.children, {
+                    y: 34,
+                    opacity: 0,
+                    duration: 0.8,
+                    stagger: 0.12,
+                    ease: 'power3.out',
+                    immediateRender: false,
+                    clearProps: 'transform',
+                    scrollTrigger: {
+                        trigger: header,
+                        start: 'top 88%',
+                        once: true
+                    }
+                });
+            });
+
+            // Menu filters & panoramic ribbon entrance
+            gsap.from(['.menu-filters', '.menu-gallery-shell', '.addons-bar'], {
+                y: 42,
+                opacity: 0,
+                scale: 0.975,
+                duration: 0.85,
+                stagger: 0.12,
+                ease: 'power3.out',
+                immediateRender: false,
+                clearProps: 'transform',
+                scrollTrigger: {
+                    trigger: '#menu',
+                    start: 'top 82%',
+                    once: true
+                }
+            });
+
+            // Scroll-linked kinetic twist impulse while scrolling past #menu (rendered cleanly inside animate loop)
+            ScrollTrigger.create({
+                trigger: '#menu',
+                start: 'top bottom',
+                end: 'bottom top',
+                onUpdate: (self) => {
+                    const vel = self.getVelocity();
+                    menuScrollArcBoost = Math.max(-0.025, Math.min(0.032, (self.progress - 0.5) * 0.045));
+                    if (!menuIsDragging && Math.abs(vel) > 40) {
+                        menuDragTwistVel += Math.max(-0.035, Math.min(0.035, vel * 0.000016));
+                    }
+                }
+            });
+
+            // Ingredients cards staggered 3D entrance
+            gsap.from('.craft-card', {
+                y: 46,
+                rotateX: 8,
+                opacity: 0,
+                duration: 0.78,
+                stagger: 0.11,
+                ease: 'power3.out',
+                immediateRender: false,
+                clearProps: 'transform',
+                scrollTrigger: {
+                    trigger: '.craft-grid',
+                    start: 'top 86%',
+                    once: true
+                }
+            });
+
+            // Location panel & Google map symmetrical slide-in
+            gsap.from('.location-panel', {
+                x: -36,
+                opacity: 0,
+                duration: 0.82,
+                ease: 'power3.out',
+                immediateRender: false,
+                clearProps: 'transform',
+                scrollTrigger: {
+                    trigger: '.location-grid',
+                    start: 'top 86%',
+                    once: true
+                }
+            });
+
+            gsap.from('.map-frame-wrap', {
+                x: 36,
+                opacity: 0,
+                duration: 0.82,
+                ease: 'power3.out',
+                immediateRender: false,
+                clearProps: 'transform',
+                scrollTrigger: {
+                    trigger: '.location-grid',
+                    start: 'top 86%',
+                    once: true
+                }
+            });
+
+            // Reviews summary & staggered cards
+            gsap.from(['.rating-summary', '.review-card'], {
+                y: 38,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.1,
+                ease: 'power3.out',
+                immediateRender: false,
+                clearProps: 'transform',
+                scrollTrigger: {
+                    trigger: '.reviews-layout',
+                    start: 'top 86%',
+                    once: true
+                }
+            });
+        }
+        initScrollAnimations();
+
+        // ==================== 6. DESKTOP FLUID DIFFERENCE CURSOR EFFECT ====================
+        function initDesktopCursorEffect() {
+            const isFineDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const canvas = document.getElementById('desktop-cursor-canvas');
+            const ring = document.getElementById('desktop-cursor-ring');
+            if (!isFineDesktop || reducedMotion || !canvas || !ring) return;
+
+            const ctx = canvas.getContext('2d');
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+            let vw = window.innerWidth;
+            let vh = window.innerHeight;
+
+            function resizeCursorCanvas() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                vw = window.innerWidth;
+                vh = window.innerHeight;
+                canvas.width = Math.round(vw * dpr);
+                canvas.height = Math.round(vh * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resizeCursorCanvas();
+            window.addEventListener('resize', resizeCursorCanvas, { passive: true });
+
+            const TRAIL_LEN = 22;
+            const pointer = { x: vw * 0.5, y: vh * 0.5, px: vw * 0.5, py: vh * 0.5, active: false, down: false };
+            const trail = Array.from({ length: TRAIL_LEN }, () => ({ x: pointer.x, y: pointer.y }));
+            const leftPts = Array.from({ length: TRAIL_LEN }, () => ({ x: 0, y: 0 }));
+            const rightPts = Array.from({ length: TRAIL_LEN }, () => ({ x: 0, y: 0 }));
+            const droplets = [];
+            let cursorOpacity = 0;
+            let fluidEnergy = 0;
+            let cursorRafId = null;
+
+            function wakeCursorLoop() {
+                if (!cursorRafId) {
+                    cursorRafId = requestAnimationFrame(renderCursorLoop);
+                }
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                pointer.x = e.clientX;
+                pointer.y = e.clientY;
+                if (!pointer.active) {
+                    pointer.active = true;
+                    trail.forEach(p => { p.x = e.clientX; p.y = e.clientY; });
+                    ring.classList.add('is-visible');
+                }
+                const interactive = e.target && e.target.closest('a, button, .card, .menu-card, .filter-btn, .menu-ribbon-stage');
+                ring.classList.toggle('is-interactive', Boolean(interactive));
+                wakeCursorLoop();
+            }, { passive: true });
+
+            window.addEventListener('mousedown', () => {
+                pointer.down = true;
+                ring.classList.add('is-dragging');
+                wakeCursorLoop();
+            }, { passive: true });
+
+            window.addEventListener('mouseup', () => {
+                pointer.down = false;
+                ring.classList.remove('is-dragging');
+                wakeCursorLoop();
+            }, { passive: true });
+
+            document.addEventListener('mouseleave', () => {
+                pointer.active = false;
+                ring.classList.remove('is-visible');
+                wakeCursorLoop();
+            });
+
+            function renderCursorLoop() {
+                cursorRafId = null;
+                ctx.clearRect(0, 0, vw, vh);
+
+                const targetOp = pointer.active ? 1 : 0;
+                cursorOpacity += (targetOp - cursorOpacity) * 0.14;
+
+                let moving = Math.abs(targetOp - cursorOpacity) > 0.005 || droplets.length > 0;
+
+                if (cursorOpacity > 0.01) {
+                    const hdx = pointer.x - trail[0].x;
+                    const hdy = pointer.y - trail[0].y;
+                    trail[0].x += hdx * 0.42;
+                    trail[0].y += hdy * 0.42;
+                    if (Math.abs(hdx) > 0.1 || Math.abs(hdy) > 0.1) moving = true;
+
+                    for (let i = 1; i < TRAIL_LEN; i++) {
+                        const prev = trail[i - 1];
+                        const cur = trail[i];
+                        const ease = Math.max(0.24, 0.52 - i * 0.011);
+                        const segDx = prev.x - cur.x;
+                        const segDy = prev.y - cur.y;
+                        cur.x += segDx * ease;
+                        cur.y += segDy * ease;
+                        if (Math.abs(segDx) > 0.15 || Math.abs(segDy) > 0.15) moving = true;
+                    }
+
+                    const speed = Math.hypot(pointer.x - pointer.px, pointer.y - pointer.py);
+                    pointer.px = pointer.x;
+                    pointer.py = pointer.y;
+
+                    const targetEnergy = Math.min(1, speed / 18);
+                    fluidEnergy += (targetEnergy - fluidEnergy) * (targetEnergy > fluidEnergy ? 0.24 : 0.085);
+                    if (fluidEnergy > 0.004) moving = true;
+
+                    ring.style.left = `${trail[0].x.toFixed(1)}px`;
+                    ring.style.top = `${trail[0].y.toFixed(1)}px`;
+
+                    if (speed > 24 && droplets.length < 10 && Math.random() < 0.35) {
+                        droplets.push({
+                            x: trail[2].x + (Math.random() - 0.5) * 28,
+                            y: trail[2].y + (Math.random() - 0.5) * 28,
+                            vx: (Math.random() - 0.5) * 1.1,
+                            vy: (Math.random() - 0.5) * 1.1,
+                            r: Math.random() * 5.5 + 3.5,
+                            life: 1
+                        });
+                    }
+
+                    const headRadius = (pointer.down ? 14 : 9) + fluidEnergy * 34;
+
+                    ctx.save();
+                    ctx.globalAlpha = cursorOpacity;
+                    ctx.fillStyle = '#f8f4e3';
+
+                    for (let i = 0; i < TRAIL_LEN; i++) {
+                        const p = trail[i];
+                        const next = trail[i < TRAIL_LEN - 1 ? i + 1 : i];
+                        const prev = trail[i > 0 ? i - 1 : 0];
+                        let dx = next.x - prev.x;
+                        let dy = next.y - prev.y;
+                        const len = Math.hypot(dx, dy);
+                        if (len < 0.001) {
+                            dx = 1;
+                            dy = 0;
+                        } else {
+                            dx /= len;
+                            dy /= len;
+                        }
+
+                        const t = 1 - i / (TRAIL_LEN - 1);
+                        const r = headRadius * Math.pow(t, 1.35);
+                        const nx = -dy * r;
+                        const ny = dx * r;
+                        leftPts[i].x = p.x + nx;
+                        leftPts[i].y = p.y + ny;
+                        rightPts[i].x = p.x - nx;
+                        rightPts[i].y = p.y - ny;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(trail[0].x, trail[0].y, headRadius, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.moveTo(leftPts[0].x, leftPts[0].y);
+                    for (let i = 1; i < TRAIL_LEN - 1; i++) {
+                        const xc = (leftPts[i].x + leftPts[i + 1].x) * 0.5;
+                        const yc = (leftPts[i].y + leftPts[i + 1].y) * 0.5;
+                        ctx.quadraticCurveTo(leftPts[i].x, leftPts[i].y, xc, yc);
+                    }
+                    ctx.lineTo(trail[TRAIL_LEN - 1].x, trail[TRAIL_LEN - 1].y);
+                    for (let i = TRAIL_LEN - 2; i >= 1; i--) {
+                        const xc = (rightPts[i].x + rightPts[i - 1].x) * 0.5;
+                        const yc = (rightPts[i].y + rightPts[i - 1].y) * 0.5;
+                        ctx.quadraticCurveTo(rightPts[i].x, rightPts[i].y, xc, yc);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+
+                    for (let i = droplets.length - 1; i >= 0; i--) {
+                        const d = droplets[i];
+                        d.x += d.vx;
+                        d.y += d.vy;
+                        d.life -= 0.032;
+                        if (d.life <= 0) {
+                            droplets.splice(i, 1);
+                            continue;
+                        }
+                        ctx.beginPath();
+                        ctx.arc(d.x, d.y, d.r * d.life, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    ctx.restore();
+                }
+
+                if (moving) {
+                    cursorRafId = requestAnimationFrame(renderCursorLoop);
+                }
+            }
+        }
+        initDesktopCursorEffect();
+
+        // Rising Warm Grill Embers / Chilled Drink Fizz Generator
+        const bubblesContainer = document.getElementById('bubbles-container');
+        function createBubble() {
+            if (!bubblesContainer || document.hidden || window.scrollY > heroSection.offsetHeight) return;
+            const bubble = document.createElement('img');
+            const isDrink = FLAVORS[currentFlavor]?.isDrink;
+            bubble.src = isDrink ? CITRUS_FIZZ_URL : EMBER_URL;
+            bubble.alt = '';
+            bubble.className = 'bubble-img';
+            const size = (Math.random() * (isDrink ? 16 : 20) + (isDrink ? 7 : 10)).toFixed(1) + 'px';
+            const opacity = (Math.random() * 0.35 + 0.22).toFixed(2);
+            const drift = ((Math.random() - 0.3) * 45).toFixed(1) + 'px';
+            const duration = isDrink ? (Math.random() * 4.5 + 3) : (Math.random() * 6 + 4);
+
+            bubble.style.width = size;
+            bubble.style.height = 'auto';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.bottom = '-50px';
+            bubble.style.setProperty('--bubble-opacity', opacity);
+            bubble.style.setProperty('--bubble-drift', drift);
+            bubble.style.animation = `floatUpImg ${duration}s linear forwards`;
+
+            bubblesContainer.appendChild(bubble);
+            setTimeout(() => bubble.remove(), duration * 1000);
+        }
+        setInterval(createBubble, 360);
+    </script>
+</body>
+</html>
