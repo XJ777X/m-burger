@@ -8,11 +8,18 @@
     <meta property="og:title" content="M-Burger | Centre Point Medan · Food &amp; Drinks Menu">
     <meta property="og:description" content="M-Burger Centre Point Medan — Classic Burger, Double Smash, French Burger, Wild Fries, Badak &amp; Ice Lemon Tea, and Ice Cream.">
     <meta property="og:type" content="website">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Galada&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Galada&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Galada&display=swap"></noscript>
+    <link rel="preload" as="image" href="/assets/optimized/classicBurger.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/optimized/tray.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/optimized/backdrop-mobile.webp" type="image/webp" media="(max-width: 768px)">
+    <link rel="preload" as="image" href="/assets/optimized/backdrop-tablet.webp" type="image/webp" media="(min-width: 769px) and (max-width: 1180px)">
+    <link rel="preload" as="image" href="/assets/optimized/backdrop-desktop.webp" type="image/webp" media="(min-width: 1181px)">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <style>
         :root {
             --header-h: 68px;
@@ -72,7 +79,7 @@
             z-index: -1;
             pointer-events: none;
             background-color: #120903;
-            background-image: url('/assets/aistudio/1796467650595_057b6a56.png');
+            background-image: url('/assets/optimized/backdrop-desktop.webp');
             background-position: center center;
             background-size: cover;
             background-repeat: no-repeat;
@@ -138,7 +145,6 @@
             width: auto;
             display: block;
             object-fit: contain;
-            image-rendering: high-quality;
             filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.5));
             transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -250,9 +256,18 @@
 
         .bubble-img {
             position: absolute;
+            border-radius: 50%;
             pointer-events: none;
             will-change: transform, opacity;
-            image-rendering: high-quality;
+        }
+
+        .bubble-ember {
+            background: radial-gradient(circle at 42% 39%, rgba(254, 249, 195, 0.96) 0%, rgba(250, 204, 21, 0.68) 28%, rgba(234, 179, 8, 0.24) 62%, rgba(234, 179, 8, 0) 100%);
+        }
+
+        .bubble-fizz {
+            background: radial-gradient(circle at 38% 36%, rgba(255, 255, 255, 0.96) 0%, rgba(254, 240, 138, 0.65) 35%, rgba(253, 224, 71, 0.25) 70%, rgba(253, 224, 71, 0) 100%);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
         }
 
         @keyframes floatUpImg {
@@ -326,11 +341,8 @@
             pointer-events: none;
             z-index: 2;
             will-change: transform;
-            opacity: 0;
-            transition: opacity 0.8s ease-out;
+            opacity: 1;
         }
-
-        .leaves-container.ready { opacity: 1; }
 
         .leaf {
             position: absolute;
@@ -339,7 +351,6 @@
             object-fit: contain;
             pointer-events: none;
             will-change: transform;
-            image-rendering: high-quality;
             filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
         }
 
@@ -482,19 +493,14 @@
             width: 100%;
             height: 100%;
             z-index: 20;
-            opacity: 0;
+            opacity: 1;
             pointer-events: none;
             perspective: 1400px;
             transform-style: preserve-3d;
-            will-change: transform, opacity;
+            will-change: transform;
             background: radial-gradient(circle at 50% 56%, rgba(0, 0, 0, 0.22) 0%, transparent 56%);
+            animation: float 6.5s ease-in-out infinite;
         }
-
-        .hero-center.ready {
-            animation: fadeIn 1s ease-out 0.08s forwards, float 6.5s ease-in-out infinite;
-        }
-
-        @keyframes fadeIn { to { opacity: 1; } }
 
         @keyframes float {
             0%, 100% { transform: translate3d(0, 0, 0); }
@@ -522,7 +528,6 @@
             object-fit: contain;
             transform: translate(-50%, -50%) translateZ(-26px);
             pointer-events: none;
-            image-rendering: high-quality;
             filter: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.62));
             z-index: 1;
         }
@@ -550,7 +555,6 @@
             transform: translate(-50%, -50%) translateZ(26px) rotateZ(-4deg);
             transform-style: preserve-3d;
             pointer-events: none;
-            image-rendering: high-quality;
             filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.38));
             will-change: transform, filter;
         }
@@ -596,8 +600,7 @@
             pointer-events: none;
             z-index: 40;
             will-change: transform;
-            opacity: 0;
-            transition: opacity 0.8s ease-out;
+            opacity: 1;
         }
 
         .berries-container-bg {
@@ -608,12 +611,6 @@
             pointer-events: none;
             z-index: 5;
             will-change: transform;
-            opacity: 0;
-            transition: opacity 0.8s ease-out;
-        }
-
-        .berries-container.ready,
-        .berries-container-bg.ready {
             opacity: 1;
         }
 
@@ -622,9 +619,8 @@
             width: clamp(68px, 5.6vw, 118px);
             height: clamp(68px, 5.6vw, 118px);
             object-fit: contain;
-            will-change: transform, opacity;
+            will-change: transform;
             pointer-events: none;
-            image-rendering: high-quality;
             filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.4));
         }
 
@@ -711,11 +707,8 @@
             will-change: transform;
             pointer-events: none;
             -webkit-user-drag: none;
-            image-rendering: high-quality;
-            opacity: 0;
+            opacity: 1;
         }
-
-        .card img.ready { opacity: 1; }
 
         .card:hover img {
             transform: translateY(-7px) rotate(-4deg) scale(1.07);
@@ -777,6 +770,14 @@
         .section-wrap + .section-wrap {
             border-top: 1px solid rgba(255, 255, 255, 0.14);
             padding-top: clamp(3.2rem, 5.5vh, 4.8rem);
+        }
+
+        #craft,
+        #location,
+        #reviews,
+        .site-footer {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 520px;
         }
 
         .section-header {
@@ -1133,16 +1134,11 @@
             width: 86%;
             height: 86%;
             object-fit: contain;
-            image-rendering: high-quality;
             filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.48));
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
-            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 1;
             pointer-events: none;
             -webkit-user-drag: none;
-        }
-
-        .menu-photo-stage img.ready {
-            opacity: 1;
         }
 
         .menu-card.is-center:hover .menu-photo-stage img {
@@ -1589,6 +1585,9 @@
         }
 
         @media (max-width: 1180px) {
+            .page-backdrop {
+                background-image: url('/assets/optimized/backdrop-tablet.webp');
+            }
             .header {
                 display: flex;
                 justify-content: space-between;
@@ -1629,6 +1628,25 @@
         @media (max-width: 768px) {
             :root {
                 --header-h: 56px;
+            }
+            .page-backdrop {
+                background-image: url('/assets/optimized/backdrop-mobile.webp');
+            }
+            .page-backdrop::after {
+                display: none;
+            }
+            .header.scrolled,
+            .menu-filters,
+            .addons-bar,
+            .craft-card,
+            .location-panel,
+            .rating-summary,
+            .review-card,
+            .card,
+            .primary-btn,
+            .scroll-cue {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
             }
             .header {
                 padding: 0 1rem;
@@ -1759,7 +1777,7 @@
 
     <header class="header" id="site-header">
         <a href="#home" class="logo" aria-label="M-Burger Home">
-            <img id="header-logo" src="/assets/aistudio/file_0000000087a88211bb10f0f199753be6_b203f0f4.png" alt="M-Burger Logo" class="brand-logo-img" referrerpolicy="no-referrer">
+            <img id="header-logo" src="/assets/optimized/logo.webp" alt="M-Burger Logo" width="66" height="44" decoding="async" class="brand-logo-img">
         </a>
         <nav class="nav" aria-label="Primary Navigation">
             <a href="#home" class="nav-item active" data-section="home">Home</a>
@@ -1779,10 +1797,10 @@
 
         <div class="hero-content">
             <div class="leaves-container">
-                <img class="leaf l1" alt="" referrerpolicy="no-referrer">
-                <img class="leaf l2" alt="" referrerpolicy="no-referrer">
-                <img class="leaf l3" alt="" referrerpolicy="no-referrer">
-                <img class="leaf l4" alt="" referrerpolicy="no-referrer">
+                <img class="leaf l1" src="/assets/optimized/lettuce.webp" width="92" height="92" alt="" decoding="async">
+                <img class="leaf l2" src="/assets/optimized/paper.webp" width="145" height="145" alt="" decoding="async">
+                <img class="leaf l3" src="/assets/optimized/lettuce.webp" width="96" height="96" alt="" decoding="async">
+                <img class="leaf l4" src="/assets/optimized/paper.webp" width="130" height="130" alt="" decoding="async">
             </div>
 
             <div class="hero-left">
@@ -1817,26 +1835,26 @@
             </div>
 
             <div class="berries-container-bg">
-                <img class="berry b7" alt="" referrerpolicy="no-referrer">
-                <img class="berry b8" alt="" referrerpolicy="no-referrer">
-                <img class="berry b9" alt="" referrerpolicy="no-referrer">
+                <img class="berry b7" src="/assets/optimized/pickle.webp" width="70" height="70" alt="" decoding="async">
+                <img class="berry b8" src="/assets/optimized/patty.webp" width="64" height="64" alt="" decoding="async">
+                <img class="berry b9" src="/assets/optimized/tomato.webp" width="70" height="70" alt="" decoding="async">
             </div>
 
             <div class="hero-center">
                 <div class="product-stage" id="product-stage">
-                    <img id="product-tray" alt="" class="product-tray-3d" draggable="false" referrerpolicy="no-referrer">
+                    <img id="product-tray" src="/assets/optimized/tray.webp" width="680" height="508" alt="" class="product-tray-3d" draggable="false" loading="eager" fetchpriority="high" decoding="async">
                     <div class="product-contact-shadow" id="product-contact-shadow"></div>
-                    <img id="product-model" alt="M-Burger Classic Burger" class="main-product-3d" draggable="false" referrerpolicy="no-referrer">
+                    <img id="product-model" src="/assets/optimized/classicBurger.webp" width="600" height="600" alt="M-Burger Classic Burger" class="main-product-3d" draggable="false" loading="eager" fetchpriority="high" decoding="async">
                 </div>
             </div>
 
             <div class="berries-container">
-                <img class="berry b1" alt="" referrerpolicy="no-referrer">
-                <img class="berry b2" alt="" referrerpolicy="no-referrer">
-                <img class="berry b3" alt="" referrerpolicy="no-referrer">
-                <img class="berry b4" alt="" referrerpolicy="no-referrer">
-                <img class="berry b5" alt="" referrerpolicy="no-referrer">
-                <img class="berry b6" alt="" referrerpolicy="no-referrer">
+                <img class="berry b1" src="/assets/optimized/patty.webp" width="148" height="148" alt="" decoding="async">
+                <img class="berry b2" src="/assets/optimized/tomato.webp" width="88" height="88" alt="" decoding="async">
+                <img class="berry b3" src="/assets/optimized/sauceRed.webp" width="118" height="360" alt="" decoding="async">
+                <img class="berry b4" src="/assets/optimized/pickle.webp" width="108" height="108" alt="" decoding="async">
+                <img class="berry b5" src="/assets/optimized/sauceYellow.webp" width="128" height="360" alt="" decoding="async">
+                <img class="berry b6" src="/assets/optimized/paper.webp" width="132" height="132" alt="" decoding="async">
             </div>
 
             <div class="hero-right">
@@ -1848,7 +1866,7 @@
 
             <div class="showcase-side-dock showcase-side-dock--left">
                 <div class="card" id="prev-showcase-card" data-flavor="iceCream" role="button" tabindex="0" aria-label="Select previous: Ice Cream">
-                    <img id="prev-card-img" alt="M-Burger Ice Cream" draggable="false" referrerpolicy="no-referrer">
+                    <img id="prev-card-img" src="/assets/optimized/iceCream-sm.webp" width="260" height="260" alt="M-Burger Ice Cream" draggable="false" loading="eager" decoding="async">
                     <span class="showcase-role">&larr; Previous</span>
                     <div class="card-info">
                         <span id="prev-card-name">Ice Cream</span>
@@ -1859,7 +1877,7 @@
 
             <div class="showcase-side-dock showcase-side-dock--right">
                 <div class="card" id="next-showcase-card" data-flavor="classicCheese" role="button" tabindex="0" aria-label="Select next: Classic Cheeseburger">
-                    <img id="next-card-img" alt="M-Burger Classic Cheeseburger" draggable="false" referrerpolicy="no-referrer">
+                    <img id="next-card-img" src="/assets/optimized/classicCheese-sm.webp" width="260" height="260" alt="M-Burger Classic Cheeseburger" draggable="false" loading="eager" decoding="async">
                     <span class="showcase-role">Next &rarr;</span>
                     <div class="card-info">
                         <span id="next-card-name">Classic Cheeseburger</span>
@@ -1913,7 +1931,7 @@
                             <article class="menu-card card-tone-crimson" data-cat="burgers">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="classicBurger" alt="Classic Burger" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/classicBurger-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Classic Burger">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Burgers</span>
@@ -1933,7 +1951,7 @@
                             <article class="menu-card card-tone-gold" data-cat="burgers">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="classicCheese" alt="Classic Cheeseburger" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/classicCheese-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Classic Cheeseburger">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Burgers</span>
@@ -1953,7 +1971,7 @@
                             <article class="menu-card card-tone-obsidian" data-cat="burgers">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="doubleCheese" alt="Double Cheeseburger" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/doubleDouble-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Double Cheeseburger">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Burgers</span>
@@ -1973,7 +1991,7 @@
                             <article class="menu-card card-tone-cream" data-cat="burgers">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="doubleDouble" alt="Double Double Cheeseburger" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/doubleDouble-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Double Double Cheeseburger">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Burgers</span>
@@ -1993,7 +2011,7 @@
                             <article class="menu-card card-tone-crimson" data-cat="burgers">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="smash" alt="Double Smash" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/smash-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Double Smash">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Burgers</span>
@@ -2013,7 +2031,7 @@
                             <article class="menu-card card-tone-gold" data-cat="burgers">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="frenchBurger" alt="French Burger" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/frenchBurger-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="French Burger">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Burgers</span>
@@ -2033,7 +2051,7 @@
                             <article class="menu-card card-tone-obsidian" data-cat="burgers">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="twobyone" alt="Two-By-One" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/twobyone-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Two-By-One">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Burgers</span>
@@ -2053,7 +2071,7 @@
                             <article class="menu-card card-tone-cream" data-cat="burgers">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="chickenCheese" alt="Chicken Burger with American Cheese Sauce" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/chickenCheese-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Chicken Burger with American Cheese Sauce">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Burgers</span>
@@ -2073,7 +2091,7 @@
                             <article class="menu-card card-tone-gold" data-cat="burgers">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="chickenHoney" alt="Chicken Burger with Honey &amp; Mustard Sauce" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/chickenHoney-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Chicken Burger with Honey &amp; Mustard Sauce">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Burgers</span>
@@ -2094,7 +2112,7 @@
                             <article class="menu-card card-tone-obsidian" data-cat="sides">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="frenchFries" alt="French Fries" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/frenchFries-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="French Fries">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Sides</span>
@@ -2114,7 +2132,7 @@
                             <article class="menu-card card-tone-crimson" data-cat="sides">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="wildFries" alt="Wild Fries" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/wildFries-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Wild Fries">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Sides</span>
@@ -2134,7 +2152,7 @@
                             <article class="menu-card card-tone-cream" data-cat="sides">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="cheeseOnionFries" alt="Cheese &amp; Onion Caramel Fries" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/cheeseOnionFries-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Cheese &amp; Onion Caramel Fries">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Sides</span>
@@ -2154,7 +2172,7 @@
                             <article class="menu-card card-tone-gold" data-cat="sides">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="potatoFries" alt="Potato Fries" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/frenchFries-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Potato Fries">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Sides</span>
@@ -2175,7 +2193,7 @@
                             <article class="menu-card card-tone-crimson" data-cat="drinks">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="badak" alt="Badak" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/badak-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Badak">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Drinks</span>
@@ -2195,7 +2213,7 @@
                             <article class="menu-card card-tone-obsidian" data-cat="drinks">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="iceLemonTea" alt="Ice Lemon Tea" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/iceLemonTea-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Ice Lemon Tea">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Drinks</span>
@@ -2216,7 +2234,7 @@
                             <article class="menu-card card-tone-cream" data-cat="desserts">
                                 <div class="menu-card-inner">
                                     <div class="menu-photo-stage">
-                                        <img data-menu-img="iceCream" alt="Ice Cream" referrerpolicy="no-referrer">
+                                        <img src="/assets/optimized/iceCream-sm.webp" width="260" height="260" loading="lazy" decoding="async" alt="Ice Cream">
                                     </div>
                                     <div class="menu-card-top">
                                         <span class="menu-category">Desserts</span>
@@ -2481,7 +2499,7 @@
 
     <footer class="site-footer">
         <a href="#home" class="logo">
-            <img id="footer-logo" src="/assets/aistudio/file_0000000087a88211bb10f0f199753be6_b203f0f4.png" alt="M-Burger Logo" class="brand-logo-img" referrerpolicy="no-referrer">
+            <img id="footer-logo" src="/assets/optimized/logo.webp" alt="M-Burger Logo" width="66" height="44" loading="lazy" decoding="async" class="brand-logo-img">
         </a>
         <div class="footer-meta">
             M-Burger · Komp. Ruko Centre Point Medan Blok G No. III/IV, Jl. Timor, Medan 20231 · Open Daily 11:00–21:30 WIB
@@ -2489,41 +2507,13 @@
     </footer>
 
     <script>
-        const RAW_ASSETS = {
-            logo: '/assets/aistudio/file_0000000087a88211bb10f0f199753be6_b203f0f4.png',
-            tray: '/src/assets/images/diner_serving_tray_1796451980397.jpg',
-            classicBurger: '/src/assets/images/classic_burger_1796459286901.jpg',
-            classicCheese: '/src/assets/images/classic_cheese_burger_1796450789660.jpg',
-            doubleCheese: '/src/assets/images/double_double_burger_1796459286785.jpg',
-            doubleDouble: '/src/assets/images/double_double_burger_1796459286785.jpg',
-            smash: '/src/assets/images/double_smash_burger_1796450147841.jpg',
-            frenchBurger: '/src/assets/images/french_burger_1796459286443.jpg',
-            twobyone: '/src/assets/images/two_by_one_burger_1796450790708.jpg',
-            chickenCheese: '/src/assets/images/chicken_cheese_burger_1796459287746.jpg',
-            chickenHoney: '/src/assets/images/crispy_chicken_burger_1796450148535.jpg',
-            frenchFries: '/src/assets/images/hand_cut_fries_1796454692307.jpg',
-            wildFries: '/src/assets/images/wild_fries_1796450790553.jpg',
-            cheeseOnionFries: '/src/assets/images/cheese_onion_fries_1796459287683.jpg',
-            potatoFries: '/src/assets/images/hand_cut_fries_1796454692307.jpg',
-            badak: '/assets/aistudio/Screenshot_20261205_154314_Google_c643075d.jpg',
-            iceLemonTea: '/src/assets/images/ice_lemon_tea_1796450791162.jpg',
-            iceCream: '/src/assets/images/vanilla_fudge_sundae_1796454692327.jpg',
-            tomato: '/src/assets/images/tomato_slice_1796450148674.jpg',
-            pickle: '/src/assets/images/pickle_chip_1796450149584.jpg',
-            lettuce: '/src/assets/images/lettuce_leaf_1796450149498.jpg',
-            fry: '/src/assets/images/floating_french_fry_1796451240089.jpg',
-            potato: '/src/assets/images/berastagi_potato_1796451240285.jpg',
-            patty: '/src/assets/images/smash_beef_patty_1796451241004.jpg',
-            sauceRed: '/assets/aistudio/Screenshot_20261205_131936_Google_00566a56.jpg',
-            sauceYellow: '/assets/aistudio/Screenshot_20261205_131932_Google_0506c03e.jpg',
-            paper: '/src/assets/images/burger_paper_wrap_1796451242246.jpg',
-            lemon: '/src/assets/images/lemon_slice_1796452492975.jpg',
-            ice: '/src/assets/images/crystal_ice_cube_1796452492770.jpg',
-            mint: '/src/assets/images/fresh_mint_leaf_1796452493922.jpg',
-            sarsaparilla: '/src/assets/images/sarsaparilla_root_plant_1796460612231.jpg',
-            chocolate: '/src/assets/images/chocolate_chunk_1796454692410.jpg',
-            cherry: '/src/assets/images/maraschino_cherry_1796454695233.jpg'
+        const ASSET_ALIAS = {
+            doubleCheese: 'doubleDouble',
+            potatoFries: 'frenchFries'
         };
+        const getHeroImgUrl = (key) => `/assets/optimized/${ASSET_ALIAS[key] || key}.webp`;
+        const getCardImgUrl = (key) => `/assets/optimized/${ASSET_ALIAS[key] || key}-sm.webp`;
+        const getPartImgUrl = (key) => `/assets/optimized/${key}.webp`;
 
         const FLAVORS = {
             classicBurger: {
@@ -2783,7 +2773,6 @@
         ];
         const BERRY_OPACITIES = [1, 1, 1, 1, 1, 1, 0.78, 0.68, 0.78];
         const LEAF_OPACITIES = [0.9, 0.42, 0.85, 0.34];
-        const CUTOUTS = {};
 
         const FLAVOR_MOTION = {
             classicBurger: { bobY: 8, bobX: 3, rotZ: 2.2, scaleAmp: 0.02, freq: 1.25 },
@@ -2836,371 +2825,12 @@
         let switchSpin = 0;
         let productTiltZ = -4;
 
-        // ==================== 1. TRANSPARENT STUDIO CUTOUT & 4K UPSCALING HELPERS ====================
-        function extractBlackKeyLogo(src) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.crossOrigin = 'anonymous';
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.naturalWidth;
-                    canvas.height = img.naturalHeight;
-                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-                    ctx.drawImage(img, 0, 0);
-                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                    const d = imgData.data;
-                    for (let i = 0; i < d.length; i += 4) {
-                        const r = d[i], g = d[i + 1], b = d[i + 2];
-                        const lum = Math.max(r, g, b);
-                        if (lum < 28) {
-                            d[i + 3] = 0;
-                        } else if (lum < 95) {
-                            const alpha = (lum - 28) / 67;
-                            d[i + 3] = Math.round(alpha * 255);
-                            d[i] = Math.min(255, Math.round(r * 1.15));
-                            d[i + 1] = Math.min(255, Math.round(g * 1.15));
-                        }
-                    }
-                    ctx.putImageData(imgData, 0, 0);
-                    resolve(canvas.toDataURL('image/png'));
-                };
-                img.onerror = () => resolve(src);
-                img.src = src;
-            });
+        // ==================== 1. PRE-OPTIMIZED WEBP ASSETS (ZERO RUNTIME CUTOUT CPU) ====================
+        function preloadImageUrl(url) {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = url;
         }
-
-        function sharpenCanvasImage(canvas, amount = 0.36) {
-            const w = canvas.width;
-            const h = canvas.height;
-            const ctx = canvas.getContext('2d', { willReadFrequently: true });
-            const srcData = ctx.getImageData(0, 0, w, h);
-            const dstData = ctx.createImageData(w, h);
-            const s = srcData.data;
-            const d = dstData.data;
-
-            for (let y = 0; y < h; y++) {
-                for (let x = 0; x < w; x++) {
-                    const idx = (y * w + x) * 4;
-                    d[idx + 3] = s[idx + 3];
-                    if (s[idx + 3] === 0 || x === 0 || y === 0 || x === w - 1 || y === h - 1) {
-                        d[idx] = s[idx];
-                        d[idx + 1] = s[idx + 1];
-                        d[idx + 2] = s[idx + 2];
-                        continue;
-                    }
-                    const up = idx - w * 4;
-                    const dn = idx + w * 4;
-                    const lt = idx - 4;
-                    const rt = idx + 4;
-                    if (s[up + 3] === 0 || s[dn + 3] === 0 || s[lt + 3] === 0 || s[rt + 3] === 0) {
-                        d[idx] = s[idx];
-                        d[idx + 1] = s[idx + 1];
-                        d[idx + 2] = s[idx + 2];
-                        continue;
-                    }
-                    for (let c = 0; c < 3; c++) {
-                        const blurAvg = (s[up + c] + s[dn + c] + s[lt + c] + s[rt + c]) * 0.25;
-                        const val = s[idx + c] + (s[idx + c] - blurAvg) * amount;
-                        d[idx + c] = val < 0 ? 0 : (val > 255 ? 255 : Math.round(val));
-                    }
-                }
-            }
-            ctx.putImageData(dstData, 0, 0);
-        }
-
-        function extractCleanCutout(src, shadowMode = false, upscaleFactor = 1) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.crossOrigin = 'anonymous';
-                img.onload = () => {
-                    const w = img.naturalWidth;
-                    const h = img.naturalHeight;
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-                    ctx.drawImage(img, 0, 0);
-
-                    const imageData = ctx.getImageData(0, 0, w, h);
-                    const data = imageData.data;
-                    const total = w * h;
-                    const visited = new Uint8Array(total);
-                    const queue = new Int32Array(total);
-                    let head = 0;
-                    let tail = 0;
-
-                    const isBackdrop = (idx, y) => {
-                        const p = idx * 4;
-                        const r = data[p], g = data[p + 1], b = data[p + 2];
-                        const max = r > g ? (r > b ? r : b) : (g > b ? g : b);
-                        const min = r < g ? (r < b ? r : b) : (g < b ? g : b);
-                        const sat = max - min;
-                        const lum = (r + g + b) / 3;
-                        if (shadowMode === 'botanical') {
-                            return lum > 178 && sat < 36;
-                        }
-                        if (shadowMode === 'bottle') {
-                            return lum > 164 && sat < 30;
-                        }
-                        if (shadowMode === true && y > h * 0.75) {
-                            return lum > 205 && sat < 18;
-                        }
-                        return lum > 224 && sat < 18;
-                    };
-
-                    for (let x = 0; x < w; x++) {
-                        if (isBackdrop(x, 0)) { visited[x] = 1; queue[tail++] = x; }
-                        const bottomIdx = (h - 1) * w + x;
-                        if (!visited[bottomIdx] && isBackdrop(bottomIdx, h - 1)) { visited[bottomIdx] = 1; queue[tail++] = bottomIdx; }
-                    }
-                    for (let y = 1; y < h - 1; y++) {
-                        const leftIdx = y * w;
-                        if (!visited[leftIdx] && isBackdrop(leftIdx, y)) { visited[leftIdx] = 1; queue[tail++] = leftIdx; }
-                        const rightIdx = y * w + (w - 1);
-                        if (!visited[rightIdx] && isBackdrop(rightIdx, y)) { visited[rightIdx] = 1; queue[tail++] = rightIdx; }
-                    }
-
-                    // For botanical roots/stems, also seed interior white pockets trapped inside closed loops
-                    if (shadowMode === 'botanical') {
-                        for (let i = 0; i < total; i++) {
-                            if (visited[i]) continue;
-                            const p = i * 4;
-                            const r = data[p], g = data[p + 1], b = data[p + 2];
-                            const sat = Math.max(r, g, b) - Math.min(r, g, b);
-                            const lum = (r + g + b) / 3;
-                            if (lum > 218 && sat < 26) {
-                                visited[i] = 1;
-                                queue[tail++] = i;
-                            }
-                        }
-                    }
-
-                    while (head < tail) {
-                        const idx = queue[head++];
-                        const x = idx % w;
-                        const y = (idx - x) / w;
-                        if (x > 0 && !visited[idx - 1] && isBackdrop(idx - 1, y)) { visited[idx - 1] = 1; queue[tail++] = idx - 1; }
-                        if (x < w - 1 && !visited[idx + 1] && isBackdrop(idx + 1, y)) { visited[idx + 1] = 1; queue[tail++] = idx + 1; }
-                        if (y > 0 && !visited[idx - w] && isBackdrop(idx - w, y - 1)) { visited[idx - w] = 1; queue[tail++] = idx - w; }
-                        if (y < h - 1 && !visited[idx + w] && isBackdrop(idx + w, y + 1)) { visited[idx + w] = 1; queue[tail++] = idx + w; }
-                    }
-
-                    const fringeMask = shadowMode === 'botanical' ? new Uint8Array(total) : null;
-
-                    for (let i = 0; i < total; i++) {
-                        const p = i * 4;
-                        if (visited[i]) {
-                            data[p + 3] = 0;
-                            continue;
-                        }
-                        const x = i % w;
-                        const y = (i - x) / w;
-                        const touchesBg = (x > 0 && visited[i - 1]) || (x < w - 1 && visited[i + 1]) || (y > 0 && visited[i - w]) || (y < h - 1 && visited[i + w]);
-                        if (touchesBg) {
-                            const r = data[p], g = data[p + 1], b = data[p + 2];
-                            const minCh = Math.min(r, g, b);
-                            const sat = Math.max(r, g, b) - minCh;
-                            const lum = (r + g + b) / 3;
-                            if (shadowMode === 'botanical') {
-                                if (lum > 140 && (sat < 48 || minCh > 122)) {
-                                    const metric = Math.max(lum, minCh + 20);
-                                    const alpha = Math.max(0, Math.min(1, (202 - metric) / 62));
-                                    const denom = Math.max(0.32, alpha);
-                                    for (let c = 0; c < 3; c++) {
-                                        const unmatted = (data[p + c] - 242 * (1 - alpha)) / denom;
-                                        data[p + c] = unmatted < 0 ? 0 : (unmatted > 255 ? 255 : Math.round(unmatted));
-                                    }
-                                    data[p + 3] = Math.round(alpha * 255);
-                                    fringeMask[i] = 1;
-                                }
-                            } else if (lum > 180 && sat < 35) {
-                                const alpha = Math.max(0, Math.min(1, (226 - lum) / 46));
-                                data[p + 3] = Math.round(alpha * 255);
-                            }
-                        }
-                    }
-
-                    // Second pass fringe & color enhancement for crisp botanical leaves and fibrous roots
-                    if (shadowMode === 'botanical') {
-                        for (let i = 0; i < total; i++) {
-                            if (visited[i] || fringeMask[i]) continue;
-                            const x = i % w;
-                            const y = (i - x) / w;
-                            const touchesFringe = (x > 0 && fringeMask[i - 1]) || (x < w - 1 && fringeMask[i + 1]) || (y > 0 && fringeMask[i - w]) || (y < h - 1 && fringeMask[i + w]);
-                            const p = i * 4;
-                            const r = data[p], g = data[p + 1], b = data[p + 2];
-                            const minCh = Math.min(r, g, b);
-                            const sat = Math.max(r, g, b) - minCh;
-                            const lum = (r + g + b) / 3;
-
-                            if (touchesFringe && lum > 162 && (sat < 42 || minCh > 136)) {
-                                const alpha = Math.max(0, Math.min(1, (206 - lum) / 46));
-                                const denom = Math.max(0.35, alpha);
-                                for (let c = 0; c < 3; c++) {
-                                    const unmatted = (data[p + c] - 240 * (1 - alpha)) / denom;
-                                    data[p + c] = unmatted < 0 ? 0 : (unmatted > 255 ? 255 : Math.round(unmatted));
-                                }
-                                data[p + 3] = Math.round(alpha * 255);
-                            } else if (data[p + 3] > 24) {
-                                // Gentle botanical clarity & color richness lift
-                                const avg = (r + g + b) / 3;
-                                for (let c = 0; c < 3; c++) {
-                                    let val = avg + (data[p + c] - avg) * 1.14;
-                                    val = (val - 128) * 1.07 + 128;
-                                    data[p + c] = val < 0 ? 0 : (val > 255 ? 255 : Math.round(val));
-                                }
-                            }
-                        }
-                    }
-
-                    ctx.putImageData(imageData, 0, 0);
-
-                    if (shadowMode === 'botanical') {
-                        sharpenCanvasImage(canvas, 0.24);
-                    }
-
-                    if (upscaleFactor > 1) {
-                        const upW = Math.round(w * upscaleFactor);
-                        const upH = Math.round(h * upscaleFactor);
-                        const hiCanvas = document.createElement('canvas');
-                        hiCanvas.width = upW;
-                        hiCanvas.height = upH;
-                        const hiCtx = hiCanvas.getContext('2d', { willReadFrequently: true });
-                        hiCtx.imageSmoothingEnabled = true;
-                        hiCtx.imageSmoothingQuality = 'high';
-                        hiCtx.drawImage(canvas, 0, 0, upW, upH);
-                        sharpenCanvasImage(hiCanvas, 0.42);
-                        resolve(hiCanvas.toDataURL('image/png'));
-                        return;
-                    }
-
-                    resolve(canvas.toDataURL('image/png'));
-                };
-                img.onerror = () => resolve(src);
-                img.src = src;
-            });
-        }
-
-        function createParticleDataUrl(type) {
-            const c = document.createElement('canvas');
-            c.width = 128;
-            c.height = 128;
-            const ctx = c.getContext('2d');
-            if (type === 'fizz') {
-                const grad = ctx.createRadialGradient(48, 46, 6, 64, 64, 56);
-                grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
-                grad.addColorStop(0.35, 'rgba(254, 240, 138, 0.65)');
-                grad.addColorStop(0.7, 'rgba(253, 224, 71, 0.25)');
-                grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
-                ctx.fillStyle = grad;
-                ctx.beginPath();
-                ctx.arc(64, 64, 56, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.arc(64, 64, 48, 0, Math.PI * 2);
-                ctx.stroke();
-            } else {
-                const grad = ctx.createRadialGradient(54, 50, 4, 64, 64, 58);
-                grad.addColorStop(0, 'rgba(254, 249, 195, 0.96)');
-                grad.addColorStop(0.28, 'rgba(250, 204, 21, 0.68)');
-                grad.addColorStop(0.62, 'rgba(234, 179, 8, 0.24)');
-                grad.addColorStop(1, 'rgba(234, 179, 8, 0)');
-                ctx.fillStyle = grad;
-                ctx.beginPath();
-                ctx.arc(64, 64, 60, 0, Math.PI * 2);
-                ctx.fill();
-            }
-            return c.toDataURL('image/png');
-        }
-
-        const EMBER_URL = createParticleDataUrl('ember');
-        const CITRUS_FIZZ_URL = createParticleDataUrl('fizz');
-
-        async function initAssets() {
-            const [
-                logoUrl, tray, classicBurger, classicCheese, doubleCheese, doubleDouble, smash, frenchBurger, twobyone,
-                chickenCheese, chickenHoney, frenchFries, wildFries, cheeseOnionFries, potatoFries, badak, iceLemonTea, iceCream,
-                tomato, pickle, lettuce, fry, potato, patty, sauceRed, sauceYellow, paper, lemon, ice, mint, sarsaparilla, chocolate, cherry
-            ] = await Promise.all([
-                extractBlackKeyLogo(RAW_ASSETS.logo),
-                extractCleanCutout(RAW_ASSETS.tray, true, 1),
-                extractCleanCutout(RAW_ASSETS.classicBurger, false, 1),
-                extractCleanCutout(RAW_ASSETS.classicCheese, false, 1),
-                extractCleanCutout(RAW_ASSETS.doubleCheese, false, 1),
-                extractCleanCutout(RAW_ASSETS.doubleDouble, false, 1),
-                extractCleanCutout(RAW_ASSETS.smash, false, 1),
-                extractCleanCutout(RAW_ASSETS.frenchBurger, false, 1),
-                extractCleanCutout(RAW_ASSETS.twobyone, false, 1),
-                extractCleanCutout(RAW_ASSETS.chickenCheese, false, 1),
-                extractCleanCutout(RAW_ASSETS.chickenHoney, false, 1),
-                extractCleanCutout(RAW_ASSETS.frenchFries, false, 1),
-                extractCleanCutout(RAW_ASSETS.wildFries, false, 1),
-                extractCleanCutout(RAW_ASSETS.cheeseOnionFries, false, 1),
-                extractCleanCutout(RAW_ASSETS.potatoFries, false, 1),
-                extractCleanCutout(RAW_ASSETS.badak, false, 1),
-                extractCleanCutout(RAW_ASSETS.iceLemonTea, false, 1),
-                extractCleanCutout(RAW_ASSETS.iceCream, false, 1),
-                extractCleanCutout(RAW_ASSETS.tomato, false, 1),
-                extractCleanCutout(RAW_ASSETS.pickle, false, 1),
-                extractCleanCutout(RAW_ASSETS.lettuce, false, 1),
-                extractCleanCutout(RAW_ASSETS.fry, false, 1),
-                extractCleanCutout(RAW_ASSETS.potato, false, 1),
-                extractCleanCutout(RAW_ASSETS.patty, false, 1),
-                extractCleanCutout(RAW_ASSETS.sauceRed, 'bottle', 3),
-                extractCleanCutout(RAW_ASSETS.sauceYellow, 'bottle', 3),
-                extractCleanCutout(RAW_ASSETS.paper, false, 1),
-                extractCleanCutout(RAW_ASSETS.lemon, false, 1),
-                extractCleanCutout(RAW_ASSETS.ice, false, 1),
-                extractCleanCutout(RAW_ASSETS.mint, false, 1),
-                extractCleanCutout(RAW_ASSETS.sarsaparilla, 'botanical', 1),
-                extractCleanCutout(RAW_ASSETS.chocolate, false, 1),
-                extractCleanCutout(RAW_ASSETS.cherry, false, 1)
-            ]);
-
-            document.getElementById('header-logo').src = logoUrl;
-            document.getElementById('footer-logo').src = logoUrl;
-
-            Object.assign(CUTOUTS, {
-                tray, classicBurger, classicCheese, doubleCheese, doubleDouble, smash, frenchBurger, twobyone,
-                chickenCheese, chickenHoney, frenchFries, wildFries, cheeseOnionFries, potatoFries, badak, iceLemonTea, iceCream,
-                tomato, pickle, lettuce, fry, potato, patty, sauceRed, sauceYellow, paper, lemon, ice, mint, sarsaparilla, chocolate, cherry
-            });
-
-            productTray.src = CUTOUTS.tray;
-            productImg.src = CUTOUTS[currentFlavor] || RAW_ASSETS[currentFlavor];
-
-            document.querySelectorAll('[data-card-img]').forEach(img => {
-                const key = img.getAttribute('data-card-img');
-                img.src = CUTOUTS[key] || RAW_ASSETS[key];
-                img.classList.add('ready');
-            });
-
-            document.querySelectorAll('[data-menu-img]').forEach(img => {
-                const key = img.getAttribute('data-menu-img');
-                img.src = CUTOUTS[key] || RAW_ASSETS[key];
-                img.classList.add('ready');
-            });
-
-            updateMenuSelectionState(currentFlavor);
-
-            const initialCfg = FLAVORS[currentFlavor];
-            allBerries.forEach((b, i) => {
-                const key = initialCfg.floating[i % initialCfg.floating.length];
-                b.src = CUTOUTS[key] || RAW_ASSETS[key];
-            });
-            allLeaves.forEach((l, i) => {
-                const key = initialCfg.drifters[i % initialCfg.drifters.length];
-                l.src = CUTOUTS[key] || RAW_ASSETS[key];
-            });
-
-            heroCenter.classList.add('ready');
-            berriesFG.classList.add('ready');
-            berriesBG.classList.add('ready');
-            leavesBG.classList.add('ready');
-        }
-        initAssets();
 
         // ==================== 2. SYMMETRIC SHOWCASE SELECTION (LEFT PREVIOUS · RIGHT NEXT) ====================
         function updateMenuSelectionState(activeFlavor) {
@@ -3215,21 +2845,18 @@
             prevCardEl.setAttribute('aria-label', `Select previous: ${prevMeta.name}`);
             prevCardName.textContent = prevMeta.name;
             prevCardPrice.textContent = prevMeta.price;
-            if (CUTOUTS[prevFlavor]) {
-                prevCardImg.src = CUTOUTS[prevFlavor];
-                prevCardImg.alt = FLAVORS[prevFlavor].alt;
-                prevCardImg.classList.add('ready');
-            }
+            prevCardImg.src = getCardImgUrl(prevFlavor);
+            prevCardImg.alt = FLAVORS[prevFlavor].alt;
 
             nextCardEl.dataset.flavor = nextFlavor;
             nextCardEl.setAttribute('aria-label', `Select next: ${nextMeta.name}`);
             nextCardName.textContent = nextMeta.name;
             nextCardPrice.textContent = nextMeta.price;
-            if (CUTOUTS[nextFlavor]) {
-                nextCardImg.src = CUTOUTS[nextFlavor];
-                nextCardImg.alt = FLAVORS[nextFlavor].alt;
-                nextCardImg.classList.add('ready');
-            }
+            nextCardImg.src = getCardImgUrl(nextFlavor);
+            nextCardImg.alt = FLAVORS[nextFlavor].alt;
+
+            preloadImageUrl(getHeroImgUrl(prevFlavor));
+            preloadImageUrl(getHeroImgUrl(nextFlavor));
         }
 
         function scrollToSection(id) {
@@ -3622,7 +3249,7 @@
                     productImg.style.filter = spinObj.blur > 0.1 ? `blur(${spinObj.blur.toFixed(1)}px)` : 'none';
                 },
                 onComplete: () => {
-                    productImg.src = CUTOUTS[cfg.key] || RAW_ASSETS[cfg.key];
+                    productImg.src = getHeroImgUrl(cfg.key);
                     productImg.alt = cfg.alt;
                     productTiltZ = (cfg.isDrink || cfg.upright) ? -1.5 : -4;
                     if (heroKicker && FLAVOR_CARDS_META[cfg.key]) {
@@ -3685,7 +3312,7 @@
                     duration: 0.5,
                     ease: 'power2.in',
                     onComplete: () => {
-                        berry.src = CUTOUTS[targetKey] || RAW_ASSETS[targetKey];
+                        berry.src = getPartImgUrl(targetKey);
                         berriesFG.style.zIndex = 10;
                     }
                 })
@@ -3735,7 +3362,7 @@
                     ease: 'power2.in',
                     onUpdate: () => { leaf.dataset.scale = scaleProxy.val; },
                     onComplete: () => {
-                        leaf.src = CUTOUTS[targetDrifterKey] || RAW_ASSETS[targetDrifterKey];
+                        leaf.src = getPartImgUrl(targetDrifterKey);
                     }
                 }, 0)
                 .to(leaf, {
@@ -3766,23 +3393,51 @@
             l.dataset.scale = 1;
         });
 
-        const mouse = { x: 0, y: 0, px: window.innerWidth / 2, py: window.innerHeight / 2 };
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        let cachedWinW = window.innerWidth || 1280;
+        let cachedWinH = window.innerHeight || 760;
+        let cachedHeroH = heroSection.offsetHeight || 760;
+        const berryCenters = [];
+
+        function cacheLayoutMetrics() {
+            cachedWinW = window.innerWidth || 1280;
+            cachedWinH = window.innerHeight || 760;
+            cachedHeroH = heroSection.offsetHeight || 760;
+            berryCenters.length = 0;
+            allBerries.forEach((b) => {
+                const rect = b.getBoundingClientRect();
+                berryCenters.push({
+                    x: rect.left + rect.width * 0.5,
+                    y: rect.top + rect.height * 0.5
+                });
+            });
+        }
+        cacheLayoutMetrics();
+        window.addEventListener('resize', cacheLayoutMetrics, { passive: true });
+
+        const mouse = { x: 0, y: 0, px: cachedWinW / 2, py: cachedWinH / 2 };
         const currentMouse = { x: 0, y: 0 };
 
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = (e.clientX / window.innerWidth) - 0.5;
-            mouse.y = (e.clientY / window.innerHeight) - 0.5;
-            mouse.px = e.clientX;
-            mouse.py = e.clientY;
-        }, { passive: true });
+        if (isFinePointer) {
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = (e.clientX / cachedWinW) - 0.5;
+                mouse.y = (e.clientY / cachedWinH) - 0.5;
+                mouse.px = e.clientX;
+                mouse.py = e.clientY;
+            }, { passive: true });
+        }
 
         window.addEventListener('scroll', () => {
             headerEl.classList.toggle('scrolled', window.scrollY > 40);
         }, { passive: true });
 
         let lastFrameTime = performance.now();
+        let mainRafId = null;
 
         function animate(now) {
+            mainRafId = null;
+            if (document.hidden) return;
+
             const dt = Math.min((now - lastFrameTime) / 16.6667, 3);
             lastFrameTime = now;
             const time = now * 0.001;
@@ -3793,10 +3448,8 @@
             currentMouse.x += (mouse.x - currentMouse.x) * lerp05;
             currentMouse.y += (mouse.y - currentMouse.y) * lerp05;
 
-            const heroH = heroSection.offsetHeight || 760;
-
-            // Only update heavy Hero 3D & orbiting ingredients when Hero is near viewport
-            if (window.scrollY < heroH * 1.15) {
+            // Only update Hero 3D & orbiting ingredients when Hero is near viewport
+            if (window.scrollY < cachedHeroH * 1.15) {
                 const stageRotY = currentMouse.x * 26;
                 const stageRotX = -currentMouse.y * 16;
                 const stageRotZ = currentMouse.x * 3;
@@ -3807,29 +3460,28 @@
                 const mRot = isSwitching ? 0 : Math.sin(mPhase * 0.85) * mot.rotZ;
                 const mScale = isSwitching ? 1 : 1 + Math.sin(mPhase * 1.4) * mot.scaleAmp;
 
-                productStage.style.transform = `translate(-50%, -50%) perspective(1400px) rotateY(${stageRotY}deg) rotateX(${stageRotX}deg) rotateZ(${stageRotZ}deg)`;
+                productStage.style.transform = `translate(-50%, -50%) perspective(1400px) rotateY(${stageRotY.toFixed(2)}deg) rotateX(${stageRotX.toFixed(2)}deg) rotateZ(${stageRotZ.toFixed(2)}deg)`;
                 productImg.style.transform = `translate3d(${mX.toFixed(2)}px, ${mY.toFixed(2)}px, 0) translate(-50%, -50%) translateZ(26px) rotateY(${switchSpin}deg) rotateZ(${(productTiltZ + mRot).toFixed(2)}deg) scale(${mScale.toFixed(4)})`;
 
-                berriesFG.style.transform = `translate3d(${currentMouse.x * 55}px, ${currentMouse.y * 55}px, 0)`;
-                berriesBG.style.transform = `translate3d(${currentMouse.x * -30}px, ${currentMouse.y * -30}px, 0)`;
-                leavesBG.style.transform = `translate3d(${currentMouse.x * -15}px, ${currentMouse.y * -15}px, 0)`;
+                if (isFinePointer) {
+                    berriesFG.style.transform = `translate3d(${(currentMouse.x * 55).toFixed(2)}px, ${(currentMouse.y * 55).toFixed(2)}px, 0)`;
+                    berriesBG.style.transform = `translate3d(${(currentMouse.x * -30).toFixed(2)}px, ${(currentMouse.y * -30).toFixed(2)}px, 0)`;
+                    leavesBG.style.transform = `translate3d(${(currentMouse.x * -15).toFixed(2)}px, ${(currentMouse.y * -15).toFixed(2)}px, 0)`;
+                }
 
                 if (!isSwitching) {
                     allBerries.forEach((berry, i) => {
-                        const berryRect = berry.getBoundingClientRect();
-                        const berryX = berryRect.left + berryRect.width / 2;
-                        const berryY = berryRect.top + berryRect.height / 2;
-
-                        const diffX = mouse.px - berryX;
-                        const diffY = mouse.py - berryY;
-                        const distance = Math.sqrt(diffX * diffX + diffY * diffY) || 1;
-
                         let targetRx = 0, targetRy = 0, speedMult = 1;
-                        if (distance < 400) {
-                            const force = (400 - distance) / 400;
-                            targetRx = (diffX / distance) * force * -80;
-                            targetRy = (diffY / distance) * force * -80;
-                            speedMult = 1 + force * 5;
+                        if (isFinePointer && berryCenters[i]) {
+                            const diffX = mouse.px - berryCenters[i].x;
+                            const diffY = mouse.py - berryCenters[i].y;
+                            const distance = Math.sqrt(diffX * diffX + diffY * diffY) || 1;
+                            if (distance < 400) {
+                                const force = (400 - distance) / 400;
+                                targetRx = (diffX / distance) * force * -80;
+                                targetRy = (diffY / distance) * force * -80;
+                                speedMult = 1 + force * 5;
+                            }
                         }
 
                         let rx = parseFloat(berry.dataset.rx) || 0;
@@ -3851,7 +3503,7 @@
                         const floatY = Math.sin(phase) * 15;
                         const floatAngle = Math.cos(phase) * 6;
 
-                        berry.style.transform = `translate3d(${rx + baseX}px, ${ry + baseY + floatY}px, 0) rotate(${angle + floatAngle}deg)`;
+                        berry.style.transform = `translate3d(${(rx + baseX).toFixed(2)}px, ${(ry + baseY + floatY).toFixed(2)}px, 0) rotate(${(angle + floatAngle).toFixed(2)}deg)`;
                     });
                 }
 
@@ -3862,7 +3514,7 @@
                     const floatX = Math.cos(phase * 0.5) * 15;
                     const floatAngle = Math.sin(phase * 0.3) * 15;
                     const scale = parseFloat(leaf.dataset.scale) || 1;
-                    leaf.style.transform = `translate3d(${floatX}px, ${floatY}px, 0) rotate(${floatAngle}deg) scale(${scale})`;
+                    leaf.style.transform = `translate3d(${floatX.toFixed(2)}px, ${floatY.toFixed(2)}px, 0) rotate(${floatAngle.toFixed(2)}deg) scale(${scale})`;
                 });
             }
 
@@ -3891,9 +3543,20 @@
                 layoutMenuRibbon();
             }
 
-            requestAnimationFrame(animate);
+            mainRafId = requestAnimationFrame(animate);
         }
-        requestAnimationFrame(animate);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (mainRafId) {
+                    cancelAnimationFrame(mainRafId);
+                    mainRafId = null;
+                }
+            } else if (!mainRafId) {
+                lastFrameTime = performance.now();
+                mainRafId = requestAnimationFrame(animate);
+            }
+        });
+        mainRafId = requestAnimationFrame(animate);
 
         // ==================== 5. SCROLLING ANIMATIONS (GSAP SCROLLTRIGGER) ====================
         function initScrollAnimations() {
@@ -4050,7 +3713,11 @@
                 }
             });
         }
-        initScrollAnimations();
+        if (window.gsap && window.ScrollTrigger) {
+            initScrollAnimations();
+        } else {
+            window.addEventListener('load', initScrollAnimations, { once: true });
+        }
 
         // ==================== 6. DESKTOP FLUID DIFFERENCE CURSOR EFFECT ====================
         function initDesktopCursorEffect() {
@@ -4249,30 +3916,36 @@
 
         // Rising Warm Grill Embers / Chilled Drink Fizz Generator
         const bubblesContainer = document.getElementById('bubbles-container');
+        const isMobilePerf = !isFinePointer || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+        const maxActiveBubbles = isMobilePerf ? 10 : 20;
+        let activeBubbles = 0;
+
         function createBubble() {
-            if (!bubblesContainer || document.hidden || window.scrollY > heroSection.offsetHeight) return;
-            const bubble = document.createElement('img');
+            if (!bubblesContainer || document.hidden || window.scrollY > cachedHeroH || activeBubbles >= maxActiveBubbles) return;
+            const bubble = document.createElement('div');
             const isDrink = FLAVORS[currentFlavor]?.isDrink;
-            bubble.src = isDrink ? CITRUS_FIZZ_URL : EMBER_URL;
-            bubble.alt = '';
-            bubble.className = 'bubble-img';
+            bubble.className = isDrink ? 'bubble-img bubble-fizz' : 'bubble-img bubble-ember';
             const size = (Math.random() * (isDrink ? 16 : 20) + (isDrink ? 7 : 10)).toFixed(1) + 'px';
             const opacity = (Math.random() * 0.35 + 0.22).toFixed(2);
             const drift = ((Math.random() - 0.3) * 45).toFixed(1) + 'px';
             const duration = isDrink ? (Math.random() * 4.5 + 3) : (Math.random() * 6 + 4);
 
             bubble.style.width = size;
-            bubble.style.height = 'auto';
-            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.height = size;
+            bubble.style.left = (Math.random() * 100).toFixed(1) + '%';
             bubble.style.bottom = '-50px';
             bubble.style.setProperty('--bubble-opacity', opacity);
             bubble.style.setProperty('--bubble-drift', drift);
-            bubble.style.animation = `floatUpImg ${duration}s linear forwards`;
+            bubble.style.animation = `floatUpImg ${duration.toFixed(2)}s linear forwards`;
 
+            activeBubbles++;
             bubblesContainer.appendChild(bubble);
-            setTimeout(() => bubble.remove(), duration * 1000);
+            setTimeout(() => {
+                bubble.remove();
+                activeBubbles = Math.max(0, activeBubbles - 1);
+            }, duration * 1000);
         }
-        setInterval(createBubble, 360);
+        setInterval(createBubble, isMobilePerf ? 680 : 380);
     </script>
 </body>
 </html>

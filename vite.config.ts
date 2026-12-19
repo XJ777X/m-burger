@@ -9,21 +9,23 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Exclude unoptimized raw uploads from dist/ so Cloudflare Pages only
+      // deploys the lightweight pre-processed assets in /assets/optimized/.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'prune-unoptimized-dist-assets',
         apply: 'build' as const,
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          const rawAistudioDir = path.resolve(distDir, 'assets/aistudio');
+          const rawSrcAssetsDir = path.resolve(distDir, 'src/assets');
+          if (fs.existsSync(rawAistudioDir)) {
+            fs.rmSync(rawAistudioDir, {recursive: true, force: true});
+          }
+          if (fs.existsSync(rawSrcAssetsDir)) {
+            fs.rmSync(rawSrcAssetsDir, {recursive: true, force: true});
           }
         },
       },
